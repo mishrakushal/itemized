@@ -1,0 +1,15 @@
+{
+  "name": "itemized",
+  "description": "The itemized plugin for Claude Code: a requirement ledger, proof for each item, and a stop gate.",
+  "owner": {
+    "name": "Kushal Mishra",
+    "url": "https://github.com/mishrakushal"
+  },
+  "plugins": [
+    {
+      "name": "itemized",
+      "source": "./",
+      "description": "Your agent's work, itemized. No line item, no done."
+    }
+  ]
+}

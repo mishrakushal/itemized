@@ -11,7 +11,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-HOOK = os.path.join(ROOT, "hooks", "itemized_hook.py")
+HOOK = os.path.join(ROOT, "skills", "itemized", "scripts", "itemized_hook.py")
 CLI = os.path.join(ROOT, "skills", "itemized", "scripts", "itemized.py")
 FIXTURES = os.path.join(HERE, "fixtures")
 FIXTURE_CWD = "/tmp/itemized-fixture/proj"

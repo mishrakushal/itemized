@@ -1,0 +1,22 @@
+{
+  "name": "itemized",
+  "version": "0.1.0",
+  "description": "Your agent's work, itemized. The agent lists every requirement from your prompt and attaches proof to each one. A stop hook blocks \"done\" while any item has no proof.",
+  "author": {
+    "name": "Kushal Mishra",
+    "url": "https://github.com/mishrakushal"
+  },
+  "homepage": "https://mishrakushal.github.io/itemized/",
+  "repository": "https://github.com/mishrakushal/itemized",
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "hooks",
+    "requirements",
+    "receipt",
+    "stop-hook"
+  ],
+  "network": {
+    "hosts": []
+  }
+}
