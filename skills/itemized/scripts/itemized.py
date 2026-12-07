@@ -670,7 +670,9 @@ def on_prompt(root, payload):
     m = re.fullmatch(r"\s*/itemized(?::itemized)?\s+(off|on)\s*", text)
     if m:
         set_off(root, m.group(1) == "off")  # the user's own words: no permission prompt needed
-    if text.lstrip().startswith("/itemized"):
+    # Claude Code 2.1.334 also fires UserPromptSubmit for a background task notification.
+    # Its text is not the user's request, so it is not saved (found while dogfooding).
+    if text.lstrip().startswith(("/itemized", "<task-notification>")):
         return None
     append_jsonl(sp(root, "prompts.jsonl"),
                  {"session_id": payload.get("session_id"), "at": now(), "prompt": text})
