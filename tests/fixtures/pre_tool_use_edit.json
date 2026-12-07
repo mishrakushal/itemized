@@ -1,0 +1,19 @@
+{
+  "session_id": "3e7238d7-d01c-4a88-846e-b559fa5461d3",
+  "transcript_path": "/home/user/.claude/projects/-tmp-itemized-fixture-proj/3e7238d7-d01c-4a88-846e-b559fa5461d3.jsonl",
+  "cwd": "/tmp/itemized-fixture/proj",
+  "prompt_id": "5711d41d-4135-4851-83cb-ae46fd9c65b9",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "/tmp/itemized-fixture/proj/calc.py",
+    "old_string": "return a + b",
+    "new_string": "return b + a",
+    "replace_all": false
+  },
+  "tool_use_id": "toolu_015nLnf8QN7SHH17hPpWbdk4"
+}

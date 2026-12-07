@@ -1,0 +1,25 @@
+{
+  "session_id": "3e7238d7-d01c-4a88-846e-b559fa5461d3",
+  "transcript_path": "/home/user/.claude/projects/-tmp-itemized-fixture-proj/3e7238d7-d01c-4a88-846e-b559fa5461d3.jsonl",
+  "cwd": "/tmp/itemized-fixture/proj",
+  "prompt_id": "5711d41d-4135-4851-83cb-ae46fd9c65b9",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "python3 -c \"print(1+1)\"",
+    "description": "Run Python print statement"
+  },
+  "tool_response": {
+    "stdout": "2",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false,
+    "noOutputExpected": false
+  },
+  "tool_use_id": "toolu_01QHXjxq9SpY3RWWQxo5DyA5",
+  "duration_ms": 677
+}
