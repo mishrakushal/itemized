@@ -25,6 +25,12 @@ class Recorder(RepoCase):
         self.prompt("/itemized:itemized on")
         self.assertFalse(os.path.exists(self.state("off")))
 
+    def test_task_notification_is_not_saved(self):  # found while dogfooding
+        self.prompt("<task-notification>\n<task-id>b40nl9m6y</task-id>\n<status>completed</status>\n"
+                    "<summary>Background command \"Watch the CI run\" completed (exit code 0)</summary>\n"
+                    "</task-notification>")
+        self.assertFalse(os.path.exists(self.state("prompts.jsonl")))
+
     def test_state_folder_is_ignored_by_git(self):
         self.prompt("Add mul.")
         out = subprocess.run(["git", "status", "--porcelain"], cwd=self.dir, capture_output=True, text=True)
