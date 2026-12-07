@@ -1,0 +1,9 @@
+{
+  "session_id": "3e7238d7-d01c-4a88-846e-b559fa5461d3",
+  "transcript_path": "/home/user/.claude/projects/-tmp-itemized-fixture-proj/3e7238d7-d01c-4a88-846e-b559fa5461d3.jsonl",
+  "cwd": "/tmp/itemized-fixture/proj",
+  "prompt_id": "5711d41d-4135-4851-83cb-ae46fd9c65b9",
+  "permission_mode": "default",
+  "hook_event_name": "UserPromptSubmit",
+  "prompt": "Do these four steps in order, with no other tool calls: 1) Use the Edit tool to change 'return a + b' to 'return b + a' in calc.py. 2) Use the Write tool to create notes.txt with the text 'hello'. 3) Use the NotebookEdit tool to replace the source of the first cell of nb.ipynb with 'x = 2'. 4) Use the Bash tool to run: python3 -c \"print(1+1)\". Then reply DONE."
+}

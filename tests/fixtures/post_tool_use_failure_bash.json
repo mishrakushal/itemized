@@ -1,0 +1,20 @@
+{
+  "session_id": "a09804db-d3ee-4112-bdbd-a9aac77ea19f",
+  "transcript_path": "/home/user/.claude/projects/-tmp-itemized-fixture-proj/a09804db-d3ee-4112-bdbd-a9aac77ea19f.jsonl",
+  "cwd": "/tmp/itemized-fixture/proj",
+  "prompt_id": "0876a1f9-3107-479c-b787-2d72de01462c",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PostToolUseFailure",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "python3 -c \"open('out.txt','w').write('x'); raise SystemExit(1)\"",
+    "description": "Run the given Python one-liner"
+  },
+  "tool_use_id": "toolu_01JCqfpcAhFKkSmZVur1DsVj",
+  "error": "Exit code 1",
+  "is_interrupt": false,
+  "duration_ms": 682
+}
