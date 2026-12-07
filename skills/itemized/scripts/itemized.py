@@ -40,7 +40,10 @@ ALWAYS_PROTECTED = {
 RESOLVED = ("VERIFIED", "FILES-ONLY", "DROPPED")
 MAX_BLOCKS = 3
 WIDTH = 57
-EDIT_TOOLS = ("Edit", "Write", "NotebookEdit")
+EDIT_TOOLS = ("Edit", "Write", "NotebookEdit", "apply_patch")  # apply_patch: Codex
+# Codex sends an edit as tool_name "apply_patch" with the patch text in tool_input.command.
+# Docs: https://learn.chatgpt.com/docs/hooks. Header lines: openai/codex, apply_patch.rs.
+PATCH_RE = re.compile(r"^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+?)\s*$", re.M)
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 PACKAGE_ROOT = os.path.dirname(os.path.dirname(SKILL_DIR))
 CLI = "python3 " + shlex.quote(os.path.join(SKILL_DIR, "scripts", "itemized.py"))
@@ -670,9 +673,10 @@ def on_prompt(root, payload):
     m = re.fullmatch(r"\s*/itemized(?::itemized)?\s+(off|on)\s*", text)
     if m:
         set_off(root, m.group(1) == "off")  # the user's own words: no permission prompt needed
-    # Claude Code 2.1.334 also fires UserPromptSubmit for a background task notification.
-    # Its text is not the user's request, so it is not saved (found while dogfooding).
-    if text.lstrip().startswith(("/itemized", "<task-notification>")):
+    # Claude Code 2.1.334 also fires UserPromptSubmit for a background task notification and
+    # for a subagent's report. Neither is the user's request, so neither is saved (found while
+    # dogfooding).
+    if text.lstrip().startswith(("/itemized", "<task-notification>", "<agent-message")):
         return None
     append_jsonl(sp(root, "prompts.jsonl"),
                  {"session_id": payload.get("session_id"), "at": now(), "prompt": text})
@@ -682,12 +686,8 @@ def on_prompt(root, payload):
 def on_post_tool(root, payload):
     """Recorder. Save the paths that a tool changed."""
     tool, inp = payload.get("tool_name"), payload.get("tool_input") or {}
-    paths = []
-    if tool in EDIT_TOOLS:
-        path = inp.get("file_path") or inp.get("notebook_path")
-        if path:
-            paths = [relpath(root, path, payload.get("cwd"))]
-    elif tool == "Bash":
+    paths = [relpath(root, p, payload.get("cwd")) for p in edit_paths(tool, inp)]
+    if tool == "Bash":
         before = read_json(snapshot_file(root, payload.get("tool_use_id")))
         if before is not None:
             os.remove(snapshot_file(root, payload.get("tool_use_id")))
@@ -709,6 +709,20 @@ NO_WRITE = {"cat", "head", "tail", "less", "more", "ls", "grep", "rg", "jq", "wc
 WRITES_ALL = {"rm", "mv", "tee", "truncate", "touch", "unlink", "rmdir", "chmod"}
 WRITES_LAST = {"cp", "ln", "install"}
 GIT_WRITES = {"checkout", "restore", "rm", "mv"}
+
+
+def edit_paths(tool, inp):
+    """Paths that an edit tool writes. Empty for every other tool."""
+    if tool == "apply_patch":
+        return PATCH_RE.findall(inp.get("command", ""))
+    path = inp.get("file_path") or inp.get("notebook_path")
+    return [path] if path and tool in EDIT_TOOLS else []
+
+
+def strongest(decisions):
+    """A deny wins over an ask, so that one call cannot hide a ledger write behind a test edit."""
+    decisions = [d for d in decisions if d]
+    return next((d for d in decisions if d[0] == "deny"), decisions[0] if decisions else None)
 
 
 def shell_segments(cmd):
@@ -748,7 +762,7 @@ def is_self(root, abspath):
     """True for the installed itemized files, unless this repository is itemized itself."""
     if PACKAGE_ROOT == root:
         return False
-    return any(abspath.startswith(d + os.sep) for d in (SKILL_DIR, os.path.join(PACKAGE_ROOT, "hooks")))
+    return os.path.realpath(abspath).startswith(SKILL_DIR + os.sep)  # the hook entry is in SKILL_DIR
 
 
 def protected_reason(root, cfg, ledger, rel):
@@ -763,6 +777,10 @@ def protected_reason(root, cfg, ledger, rel):
     return "an existing test or CI file" if os.path.exists(os.path.join(root, rel)) else None
 
 
+ASK_TAIL = "Allow it only if the task asks for this change."
+CODEX_TAIL = "Codex hooks cannot ask you first, so the change goes through. The receipt lists it."
+
+
 def check_write(root, cfg, ledger, rel, how):
     if in_state(rel):
         return ("deny", "itemized: %s is itemized state. Do not write it directly. Use the CLI: "
@@ -770,8 +788,7 @@ def check_write(root, cfg, ledger, rel, how):
     why = protected_reason(root, cfg, ledger, rel)
     if why:
         return ("ask", "itemized: %s wants to change %s, a protected file (%s). An agent that changes "
-                       "its own checks can make them pass unfairly. Allow it only if the task asks for "
-                       "this change." % (how, rel, why))
+                       "its own checks can make them pass unfairly. " % (how, rel, why) + ASK_TAIL)
     return None
 
 
@@ -783,23 +800,21 @@ def guard(root, cfg, tool, inp, cwd):
     """
     ledger = read_json(sp(root, "ledger.json"))
     if tool in EDIT_TOOLS:
-        path = inp.get("file_path") or inp.get("notebook_path")
-        return check_write(root, cfg, ledger, relpath(root, path, cwd), "an edit") if path else None
+        return strongest(check_write(root, cfg, ledger, relpath(root, p, cwd), "an edit")
+                         for p in edit_paths(tool, inp))
     if tool != "Bash":
         return None
     cmd = inp.get("command", "")
     if OFF_RE.search(cmd):
         return ("ask", "itemized: the agent wants to turn itemized off for this repository. "
                        "Allow it only if you asked for that.")
-    for target in shell_write_targets(cmd):
-        decision = check_write(root, cfg, ledger, relpath(root, target, cwd), "a shell command")
-        if decision:
-            return decision
+    decisions = [check_write(root, cfg, ledger, relpath(root, t, cwd), "a shell command")
+                 for t in shell_write_targets(cmd)]
     for seg, words in shell_segments(cmd):
         if STATE_RE.search(seg) and os.path.basename(words[0]) not in NO_WRITE and "itemized.py" not in seg:
-            return ("deny", "itemized: this command touches .itemized/, which holds the ledger. "
-                            "Use the CLI: %s ..." % CLI)
-    return None
+            decisions.append(("deny", "itemized: this command touches .itemized/, which holds the "
+                                      "ledger. Use the CLI: %s ..." % CLI))
+    return strongest(decisions)
 
 
 def on_pre_tool(root, payload, env):
@@ -816,7 +831,17 @@ def on_pre_tool(root, payload, env):
     cfg = load_config(root)
     if is_off(root, cfg, env):
         return None
-    decision = guard(root, cfg, tool, payload.get("tool_input") or {}, payload.get("cwd"))
+    inp = payload.get("tool_input") or {}
+    decision = guard(root, cfg, tool, inp, payload.get("cwd"))
+    if decision and decision[0] == "ask" and "turn_id" in payload:
+        # Codex has no "ask": it marks the hook failed and runs the tool. It shows a
+        # systemMessage to the user (https://learn.chatgpt.com/docs/hooks). So a protected file
+        # change goes through with a warning, and the gate's hash check lists it in the receipt.
+        # Turning itemized off stays with the user, so that call is denied.
+        if not (tool == "Bash" and OFF_RE.search(inp.get("command", ""))):
+            return {"systemMessage": decision[1].replace(ASK_TAIL, CODEX_TAIL)}
+        decision = ("deny", "itemized: only the user can turn itemized off. Ask the user to run "
+                            "`%s off` in their own terminal." % CLI)
     if not decision:
         return None
     # "ask" shows the reason to the user, "deny" shows it to Claude (hooks reference, PreToolUse).
