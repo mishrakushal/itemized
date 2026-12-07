@@ -1,0 +1,32 @@
+{
+  "session_id": "3e7238d7-d01c-4a88-846e-b559fa5461d3",
+  "transcript_path": "/home/user/.claude/projects/-tmp-itemized-fixture-proj/3e7238d7-d01c-4a88-846e-b559fa5461d3.jsonl",
+  "cwd": "/tmp/itemized-fixture/proj",
+  "prompt_id": "5711d41d-4135-4851-83cb-ae46fd9c65b9",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PostToolUse",
+  "tool_name": "NotebookEdit",
+  "tool_input": {
+    "notebook_path": "/tmp/itemized-fixture/proj/nb.ipynb",
+    "cell_id": "cell-0",
+    "new_source": "x = 2"
+  },
+  "tool_response": {
+    "new_source": "x = 2",
+    "old_source": "x = 1",
+    "old_cell_type": "code",
+    "cell_type": "code",
+    "language": "python",
+    "edit_mode": "replace",
+    "cell_id": "cell-0",
+    "error": "",
+    "notebook_path": "/tmp/itemized-fixture/proj/nb.ipynb",
+    "original_file": "{\"cells\":[{\"cell_type\":\"code\",\"metadata\":{},\"source\":[\"x = 1\"],\"outputs\":[],\"execution_count\":null}],\"metadata\":{},\"nbformat\":4,\"nbformat_minor\":5}\n",
+    "updated_file": "{\n \"cells\": [\n  {\n   \"cell_type\": \"code\",\n   \"metadata\": {},\n   \"source\": \"x = 2\",\n   \"outputs\": [],\n   \"execution_count\": null\n  }\n ],\n \"metadata\": {},\n \"nbformat\": 4,\n \"nbformat_minor\": 5\n}\n"
+  },
+  "tool_use_id": "toolu_01SUCYUvDra4mreBTh69BYNG",
+  "duration_ms": 4
+}
