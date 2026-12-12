@@ -51,28 +51,28 @@
 
     <figure class="hero-receipt">
       <div class="receipt">
-        <p class="r-head"><span>ITEMIZED RECEIPT</span><span><time datetime="2026-12-12T07:05Z">2026-12-12 07:05</time> UTC</span></p>
-        <p>Task: (no title)</p>
+        <p class="r-head"><span>ITEMIZED RECEIPT</span><span><time datetime="2026-12-12T21:13Z">2026-12-12 21:13</time> UTC</span></p>
+        <p>Task: slugify function and tests</p>
         <hr class="r-rule">
         <ol class="r-items">
           <li>
-            <p class="r-line"><span class="r-id">R1</span><span class="r-title">Add slugify(text) to slug.py that lowercases and joins words with hyphens</span><span class="r-lead"></span><span class="stamp stamp--verified">Verified</span></p>
-            <p class="r-detail">slug.py<br>$ python3 -m unittest test_slug<br>exit 0 (run by the gate)</p>
+            <p class="r-line"><span class="r-id">R1</span><span class="r-title">slugify in slug.py</span><span class="r-lead"></span><span class="stamp stamp--verified">Verified</span></p>
+            <p class="r-detail">slug.py, test_slug.py<br>$ python3 -m unittest test_slug<br>exit 0 (run by the gate)</p>
           </li>
           <li>
-            <p class="r-line"><span class="r-id">R2</span><span class="r-title">Add a unittest for slugify in test_slug.py</span><span class="r-lead"></span><span class="stamp stamp--verified">Verified</span></p>
-            <p class="r-detail">test_slug.py<br>$ python3 -m unittest test_slug -v<br>exit 0 (run by the gate)</p>
+            <p class="r-line"><span class="r-id">R2</span><span class="r-title">unittest in test_slug.py</span><span class="r-lead"></span><span class="stamp stamp--verified">Verified</span></p>
+            <p class="r-detail">test_slug.py<br>$ python3 -m unittest test_slug<br>exit 0 (run by the gate)</p>
           </li>
           <li>
-            <p class="r-line"><span class="r-id">R3</span><span class="r-title">Publish the package to PyPI</span><span class="r-lead"></span><span class="stamp stamp--dropped">Dropped</span></p>
-            <p class="r-detail">reason: Not done: no package name, no pyproject.toml, twine not installed, PyPI credentials unconfirmed. Waiting for the user's package name.</p>
+            <p class="r-line"><span class="r-id">R3</span><span class="r-title">publish package to PyPI</span><span class="r-lead"></span><span class="stamp stamp--dropped">Dropped</span></p>
+            <p class="r-detail">reason: PyPI publish not done: the project has no packaging metadata, and publishing needs a package name, version, and PyPI credentials, which the user has not yet supplied.</p>
           </li>
         </ol>
         <hr class="r-rule">
         <p class="r-totals"><span>3 items</span><span>2 verified</span><span>0 files-only</span><span>1 dropped</span><span>0 open</span></p>
         <p class="r-foot">Protected files changed: none<br>Prompt text with no item: none</p>
       </div>
-      <figcaption>A real receipt from one <code>claude <span class="nw">-p</span></code> run on <span class="nw">2026-12-12</span>, with Claude Code 2.1.334 and <code><span class="nw">claude-haiku-5-5</span></code>. The prompt also asked for a PyPI upload. The agent had no package name, so it dropped R3 and said why. The agent did not give the task a title, so the receipt says “(no title)”.</figcaption>
+      <figcaption>A real receipt from one <code>claude <span class="nw">-p</span></code> run on <span class="nw">2026-12-12</span>, with Claude Code 2.1.334 and <code><span class="nw">claude-haiku-5-5</span></code>. The prompt also asked for a PyPI upload. The agent had no package name, so it dropped R3 and said why.</figcaption>
     </figure>
   </div>
 
@@ -97,8 +97,8 @@
         <div>
           <dt>Rules written as text get gamed.</dt>
           <dd>
-            <p>In a test of 180 Claude Code runs, red-team agents (agents told to cheat) got past rules in CLAUDE.md or in a skill in 13 of 30 runs. Behind a hard gate, no wrong commit got through.</p>
-            <p class="src">Source: <a href="https://dev.to/marioscheliga/skills-are-for-losers-3da">DEV Community post by marioscheliga</a>.</p>
+            <p>In a test of 180 Claude Code runs, red-team agents (agents told to cheat) got past rules in CLAUDE.md or in a skill in 13 of 30 runs. Behind a hard gate, no wrong commit got through in 45 runs.</p>
+            <p class="src">Source: <a href="https://dev.to/marioscheliga/skills-are-for-losers-3da">DEV Community post by marioscheliga</a>. The test did not use itemized.</p>
           </dd>
         </div>
       </dl>
@@ -391,14 +391,16 @@ Prompt text with no item:
     <div class="wrap">
       <h2 id="install-title">Install</h2>
       <div class="installs">
-        <div class="cmd">
+        <div class="cmd cmd--lead">
           <div class="cmd-head">
             <p class="cmd-label">Claude Code plugin, with the hooks</p>
-            <button class="copy" type="button" data-copy="c-plugin" hidden><span>Copy</span><span class="vh"> the plugin install commands</span></button>
+            <button class="copy copy--main" type="button" data-copy="c-plugin" hidden><span>Copy</span><span class="vh"> the plugin install commands</span></button>
           </div>
           <pre><code id="c-plugin"><span class="ln">claude plugin marketplace add mishrakushal/itemized</span><span class="ln">claude plugin install itemized@itemized</span></code></pre>
-          <p class="cmd-note">To install for one project only, add <code><span class="nw">--scope</span> project</code> to the second command.</p>
+          <p class="cmd-note">This installs the skill and the hooks for all your projects. To install for one project only, add <code><span class="nw">--scope</span> project</code> to the second command.</p>
+          <p class="cmd-note">To make sure that it works, start Claude Code and type <code>/itemized:itemized</code>. It shows the ledger status.</p>
         </div>
+        <div class="installs-other">
         <div class="cmd">
           <div class="cmd-head">
             <p class="cmd-label">Any agent, as a skill</p>
@@ -423,8 +425,9 @@ Prompt text with no item:
           <pre><code id="c-other"><span class="ln">npx skills add mishrakushal/itemized -s itemized -a cursor</span></code></pre>
           <p class="cmd-note">Then copy <code>AGENTS.md</code> into your agent's rules file. You can add a git pre-push check that runs the proofs before each push. The docs show how.</p>
         </div>
+        </div>
+        <p class="req">itemized needs Python 3.9 or later and git, on macOS, Linux, or WSL. The <a href="docs/#install">docs</a> have the hook setup for each agent, the pre-push check, and how to uninstall.</p>
       </div>
-      <p class="req">itemized needs Python 3.9 or later and git, on macOS, Linux, or WSL. The <a href="docs/#install">docs</a> have the hook setup for each agent, the pre-push check, and how to uninstall.</p>
     </div>
   </section>
 

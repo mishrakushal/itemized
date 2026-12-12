@@ -50,7 +50,8 @@ class GateBlock(RepoCase):
         out = self.stop()
         self.assertEqual(out["decision"], "block")
         self.assertIn("no ledger", out["reason"])
-        self.assertIn("init", out["reason"])
+        # The agent copies this command as written, so it must carry --title.
+        self.assertIn('init --title "short task name"', out["reason"])
         out = self.stop(active=True)
         self.assertNotIn("decision", out or {})
         self.assertIn("no ledger", out["systemMessage"])

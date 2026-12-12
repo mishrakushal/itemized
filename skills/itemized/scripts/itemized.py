@@ -251,7 +251,7 @@ def snapshot_file(root, tool_use_id):
 def load_ledger(root, required=True):
     ledger = read_json(sp(root, "ledger.json"))
     if ledger is None and required:
-        raise UserError("no ledger. Start one with: itemized init")
+        raise UserError('no ledger. Start one with: itemized init --title "short task name"')
     return ledger
 
 
@@ -566,7 +566,8 @@ def cmd_status(root, args):
         return 0
     if is_off(root, load_config(root)):
         print("itemized is off for this repository.")
-    print(render(root, ledger, "ITEMIZED STATUS") if ledger else "No ledger. Start one with: itemized init")
+    print(render(root, ledger, "ITEMIZED STATUS") if ledger
+          else 'No ledger. Start one with: itemized init --title "short task name"')
     return 0
 
 
@@ -892,7 +893,7 @@ def on_stop(root, payload, env):
             gate["no_ledger_blocked"] = True
             write_json(sp(root, "gate.json"), gate)
             return {"decision": "block", "reason": (
-                "itemized: you changed files, but there is no ledger. Run `%s init`, then one "
+                "itemized: you changed files, but there is no ledger. Run `%s init --title \"short task name\"`, then one "
                 "`%s add TITLE --quote TEXT` per requirement in the user's prompts. Prove or drop "
                 "each item, then stop again." % (CLI, CLI))}
         gate["activity_seen"] = len(activity)

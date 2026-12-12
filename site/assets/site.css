@@ -221,10 +221,24 @@ figcaption { margin-top: 1rem; font-size: 0.875rem; line-height: 1.55; color: va
 
 .installs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 3rem; }
 .installs .cmd { max-width: 44rem; }
+/* The plugin is the lead: the only path with the hooks built in. The other three are quieter. */
+.cmd--lead { border-color: var(--ink); }
+.cmd--lead .cmd-head { padding: 0.875rem 0.875rem 0 1.5rem; }
+.cmd--lead .cmd-label { font: 400 1.5rem/1.2 var(--display); }
+.cmd--lead pre { padding: 1rem 1.5rem 1.25rem; font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem); }
+.cmd--lead .cmd-note { padding: 0 1.5rem 1rem; font-size: 0.9375rem; }
+.cmd--lead .cmd-note:last-child { padding-bottom: 1.5rem; }
+/* The lead box is paper-2, so its code chips use paper to stay visible. */
+.cmd--lead :not(pre) > code { background: var(--paper); }
+.installs-other { display: grid; gap: 1rem; }
+.installs-other .cmd { background: transparent; }
+.installs-other .cmd pre { font-size: 0.8125rem; }
 @media (min-width: 70rem) {
-  .installs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .installs { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+  .installs-other { grid-column: 2; grid-row: 1 / span 2; }
+  .installs .req { grid-column: 1; grid-row: 2; }
 }
-.req { margin-top: 2rem; max-width: 64ch; color: var(--muted); }
+.req { margin-top: 0.5rem; max-width: 64ch; color: var(--muted); }
 
 /* FAQ */
 
