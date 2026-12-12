@@ -1,0 +1,287 @@
+/* itemized site. The palette and type are locked in docs/brief/BRAND.md. */
+
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+/* Metric-matched fallbacks (Capsize metrics), so the swap does not move the layout. */
+@font-face { font-family: "Newsreader Fallback"; src: local("Georgia"); size-adjust: 96.12%; ascent-override: 76.47%; descent-override: 27.57%; line-gap-override: 0%; }
+@font-face { font-family: "IBM Plex Sans Fallback"; src: local("Arial"); size-adjust: 101.17%; ascent-override: 101.32%; descent-override: 27.18%; line-gap-override: 0%; }
+@font-face { font-family: "IBM Plex Mono Fallback"; src: local("Courier New"); size-adjust: 99.98%; ascent-override: 102.52%; descent-override: 27.5%; line-gap-override: 0%; }
+
+:root {
+  --paper: #F4EDE0;
+  --paper-2: #EAE0CE;
+  --rule: #D6C8B0;
+  --ink: #26211C;
+  --muted: #5E5449;
+  --accent: #A63A24;
+  --on-accent: #FFFBF3;
+  --link: #2D5683;
+  --verified: #2E6A46;
+  --dropped: #8A500B;
+
+  --display: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --text: "IBM Plex Sans", "IBM Plex Sans Fallback", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "IBM Plex Mono Fallback", "Courier New", monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --band: clamp(4.5rem, 9vw, 7.5rem);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--muted) var(--paper);
+  scroll-padding-top: 1.5rem;
+}
+
+body { margin: 0; font: 400 1.0625rem/1.6 var(--text); }
+
+::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 1px; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+p, ul, ol, dl, dd, figure, pre { margin: 0; }
+p, li, dd { text-wrap: pretty; }
+strong { font-weight: 600; }
+code, pre { font-family: var(--mono); }
+.nw { white-space: nowrap; }
+:not(pre) > code { font-size: 0.875em; background: var(--paper-2); padding: 0.1em 0.35em; border-radius: 2px; overflow-wrap: anywhere; }
+
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { width: min(100% - 2 * var(--gutter), 74rem); margin-inline: auto; }
+
+/* Masthead */
+
+.masthead { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.25rem; row-gap: 0.5rem; padding-block: 1.5rem; }
+.wordmark { font: 400 1.75rem/1 var(--display); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.masthead ul { display: flex; gap: 1.5rem; list-style: none; padding: 0; margin: 0; font-size: 0.9375rem; }
+.masthead ul a { display: inline-block; padding-block: 0.25rem; color: var(--ink); text-decoration: none; }
+.masthead ul a:hover, .masthead ul a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; }
+
+/* Hero */
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: var(--band); }
+.hero h1 { margin-top: clamp(2.5rem, 7vw, 5.5rem); font-size: clamp(2.875rem, 1.4rem + 5.6vw, 5.75rem); line-height: 1; letter-spacing: -0.025em; }
+.hero .second { margin-top: 1rem; font: 400 clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem)/1.15 var(--display); color: var(--muted); }
+.hero .lede { margin-top: 2rem; max-width: 40ch; font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.55; }
+.hero .install { margin-top: 2.5rem; max-width: 34rem; }
+.hero .more { margin-top: 1rem; font-size: 0.9375rem; color: var(--muted); }
+.hero-receipt { margin-top: 3.5rem; }
+
+@media (min-width: 62rem) {
+  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: clamp(3rem, 6vw, 6.5rem); }
+  .hero > .masthead, .hero > .hero-text { grid-column: 1; }
+  .hero-receipt { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; justify-self: end; width: min(100%, 27rem); }
+  /* The tape comes out of the top edge of the page, like a printer. */
+  .hero-receipt .receipt { padding-top: 2.5rem; -webkit-mask: var(--edge-flat), var(--edge-bottom); mask: var(--edge-flat), var(--edge-bottom); }
+}
+
+/* Command blocks */
+
+.cmd { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 3px; }
+.cmd-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.5rem 0 1rem; min-height: 2.75rem; }
+.cmd-label { font-size: 0.875rem; font-weight: 600; }
+.cmd pre { padding: 0.5rem 1rem 0.875rem; font-size: 0.875rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd pre .ln { display: block; padding-left: 2ch; text-indent: -2ch; }
+.cmd pre .ln::before { content: "$ "; color: var(--muted); }
+.cmd-note { padding: 0 1rem 0.875rem; font-size: 0.875rem; color: var(--muted); }
+
+.copy {
+  flex: none; min-height: 2.25rem; min-width: 4.5rem; padding: 0.5rem 0.875rem;
+  font: 600 0.8125rem/1 var(--text); letter-spacing: 0.01em;
+  color: var(--ink); background: transparent; border: 1px solid var(--muted); border-radius: 2px; cursor: pointer;
+}
+.copy:hover { background: var(--paper); border-color: var(--ink); }
+.copy--main { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.copy--main:hover { background: var(--ink); border-color: var(--ink); }
+.copy:active { transform: translateY(1px); }
+.copy[data-done] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+
+/* The receipt motif: hero and example section only. */
+
+.receipt {
+  --tooth: 7px;
+  --edge-top: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--tooth)) 51% repeat-x;
+  --edge-bottom: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--tooth)) 51% repeat-x;
+  --edge-flat: linear-gradient(#000 0 0) top / 100% 51% no-repeat;
+  padding: calc(var(--tooth) + 1.5rem) clamp(1rem, 4vw, 1.5rem) calc(var(--tooth) + 1.75rem);
+  background: var(--paper-2);
+  font: 400 0.8125rem/1.6 var(--mono);
+  font-variant-numeric: tabular-nums;
+  -webkit-mask: var(--edge-top), var(--edge-bottom);
+  mask: var(--edge-top), var(--edge-bottom);
+}
+.r-head { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 2ch; font-weight: 600; }
+.r-rule { height: 0; margin: 0.875rem 0; border: 0; border-top: 1px dashed var(--muted); }
+.r-items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.125rem; padding: 0; list-style: none; }
+.r-line { display: flex; align-items: last baseline; gap: 1ch; }
+.r-line .r-id { align-self: first baseline; }
+.r-id { flex: none; width: 2ch; }
+.r-title { flex: 0 1 auto; min-width: 0; }
+.r-lead { flex: 1 1 1.5rem; min-width: 1.5rem; height: 3px; background: radial-gradient(circle, var(--muted) 0.8px, #0000 1.2px) 0 0 / 6px 3px repeat-x; }
+.r-detail { padding-left: 3ch; color: var(--muted); overflow-wrap: break-word; }
+.r-totals { display: flex; flex-wrap: wrap; column-gap: 2ch; font-weight: 600; }
+.r-foot { margin-top: 0.375rem; color: var(--muted); }
+
+.stamp {
+  flex: none; display: inline-block; padding: 0.3em 0.5em 0.25em;
+  font: 600 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  border: 2px solid currentColor; border-radius: 3px;
+  transform: rotate(var(--tilt, -3deg)); filter: url(#ink);
+}
+.stamp--verified { color: var(--verified); --tilt: -2.5deg; }
+.stamp--dropped { color: var(--dropped); --tilt: 3.5deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-receipt .stamp--dropped { animation: stamp 560ms cubic-bezier(0.16, 1, 0.3, 1) 650ms both; }
+}
+@keyframes stamp {
+  from { opacity: 0; transform: scale(1.7) rotate(-6deg); }
+  to { opacity: 1; transform: scale(1) rotate(var(--tilt)); }
+}
+
+figcaption { margin-top: 1rem; font-size: 0.875rem; line-height: 1.55; color: var(--muted); }
+.hero-receipt figcaption { max-width: 27rem; }
+
+/* Sections */
+
+.band { padding-block: var(--band); border-top: 1px solid var(--rule); }
+.band h2 { font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem); line-height: 1.06; letter-spacing: -0.02em; max-width: 22ch; }
+.band .intro { margin-top: 1.25rem; max-width: 60ch; font-size: 1.125rem; }
+.band .intro + .intro { margin-top: 1rem; }
+.prose p, .prose li { max-width: 68ch; }
+.prose p + p { margin-top: 1rem; }
+
+/* The problem: three facts as an editorial list, not cards. */
+
+.facts { margin-top: 3rem; }
+.facts > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem 3rem; padding-block: 2rem; border-top: 1px solid var(--rule); }
+.facts > div:last-child { border-bottom: 1px solid var(--rule); }
+.facts dt { font: 400 clamp(1.5rem, 1.25rem + 1vw, 2rem)/1.15 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.facts dd { max-width: 60ch; font-variant-numeric: tabular-nums; }
+.facts .src { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+@media (min-width: 52rem) {
+  .facts > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+/* Diagrams. The SVGs are inline, so they use the site fonts. */
+
+.diagram { margin-top: 3rem; }
+.diagram-scroll { overflow-x: auto; scrollbar-color: var(--muted) var(--paper-2); }
+/* Shown at 1.5 times the viewBox width, so the 8px labels render at 12px. Narrow screens scroll sideways. */
+.diagram svg { display: block; height: auto; }
+.diagram--d1 svg { width: 56.25rem; }
+.diagram--d2 svg { width: 61.5rem; }
+.diagram .hint { display: none; }
+@media (max-width: 66rem) {
+  .diagram .hint { display: block; }
+}
+
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; margin-top: 3rem; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.steps li::before { content: counter(step); display: block; margin-bottom: 0.5rem; font: 600 0.875rem/1 var(--mono); color: var(--muted); }
+.steps h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
+@media (min-width: 46rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 70rem) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.gate { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; margin-top: 3rem; align-items: start; }
+.gate .diagram { margin-top: 0; }
+.gate blockquote { margin: 1.5rem 0 0; padding-left: 1.25rem; border-left: 1px solid var(--ink); font: 400 1.375rem/1.35 var(--display); }
+.gate blockquote p { max-width: 34ch; }
+.gate .cite { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Example receipt */
+
+.example { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.example .receipt { padding-inline: 0; }
+.example pre { padding-inline: 1.5rem; overflow-x: auto; font: inherit; scrollbar-color: var(--muted) var(--paper-2); }
+.example .s-verified { color: var(--verified); font-weight: 600; }
+.example .s-files { font-weight: 600; }
+.notes { display: grid; gap: 1.25rem; padding: 0; list-style: none; }
+.notes li { max-width: 60ch; }
+@media (min-width: 70rem) {
+  .example { grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); column-gap: 4rem; }
+  .notes { position: sticky; top: 2rem; }
+}
+
+/* Install */
+
+.installs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.installs .cmd { max-width: 44rem; }
+@media (min-width: 70rem) {
+  .installs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+.req { margin-top: 2rem; max-width: 64ch; color: var(--muted); }
+
+/* FAQ */
+
+.faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 4rem; margin-top: 2.5rem; }
+.faq > div { padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+.faq dt { font: 400 1.375rem/1.25 var(--display); }
+.faq dd { margin-top: 0.5rem; max-width: 60ch; }
+@media (min-width: 62rem) { .faq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Footer */
+
+.site-foot { padding-block: 2.5rem 3rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; color: var(--muted); }
+.site-foot ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 0; margin: 0; list-style: none; }
+.site-foot a { display: inline-block; padding-block: 0.25rem; color: var(--muted); }
+.site-foot a:hover { color: var(--ink); }
+
+/* Docs page: Read mode. A contents list beside one column of text. */
+
+.doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2.5rem; padding-bottom: var(--band); }
+.doc h1 { margin-top: clamp(2rem, 5vw, 4rem); font-size: clamp(2.5rem, 1.75rem + 3vw, 4rem); line-height: 1.04; letter-spacing: -0.02em; }
+.doc .lede { margin-top: 1rem; max-width: 60ch; font-size: 1.1875rem; color: var(--muted); }
+.toc { font-size: 0.9375rem; }
+.toc h2 { font: 600 0.875rem/1.4 var(--text); color: var(--muted); }
+.toc ol { margin-top: 0.75rem; padding: 0; list-style: none; display: grid; gap: 0.125rem; }
+.toc a { display: inline-block; padding-block: 0.25rem; color: var(--ink); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.doc-body { min-width: 0; }
+.doc-body section { padding-top: 3.5rem; }
+.doc-body section:first-child { padding-top: 0; }
+.doc-body h2 { font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.375rem); line-height: 1.1; letter-spacing: -0.015em; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.doc-body h3 { margin-top: 2.25rem; font-size: 1.5rem; line-height: 1.2; }
+.doc-body h2 + *, .doc-body h3 + * { margin-top: 0.875rem; }
+.doc-body p, .doc-body ul, .doc-body ol, .doc-body .table-scroll, .doc-body pre, .doc-body .cmd { margin-top: 1rem; max-width: 68ch; }
+.doc-body li { margin-top: 0.375rem; }
+.doc-body ul, .doc-body ol { padding-left: 1.25rem; }
+.doc-body pre.code { padding: 1rem; overflow-x: auto; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 3px; font-size: 0.8125rem; line-height: 1.6; max-width: none; scrollbar-color: var(--muted) var(--paper-2); }
+/* Short commands wrap so they stay readable on a phone; the long JSON blocks scroll as labelled regions. */
+.doc-body pre.code:not([role]) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.625rem 1rem 0.625rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; }
+/* Table code breaks only at spaces and <wbr>, so a key never splits mid-word. */
+td code, th code { overflow-wrap: normal; }
+@media (min-width: 48rem) { td code, th code { white-space: nowrap; } }
+.st { font: 600 0.8125rem/1 var(--mono); letter-spacing: 0.04em; white-space: nowrap; }
+.st--verified { color: var(--verified); }
+.st--dropped { color: var(--dropped); }
+.st--accent { color: var(--accent); }
+
+@media (min-width: 62rem) {
+  .doc { grid-template-columns: 14rem minmax(0, 1fr); column-gap: 4rem; }
+  .doc > .doc-intro { grid-column: 1 / -1; }
+  .toc { position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; }
+}
+
+@media print {
+  .copy, .hint { display: none; }
+  .receipt { -webkit-mask: none; mask: none; }
+}

@@ -12,6 +12,10 @@
 bench/work/
 bench/transcripts/
 
+# Impeccable local state (session ids, live mode)
+.impeccable/hook.cache.json
+.impeccable/live/
+
 # Python
 __pycache__/
 *.pyc
