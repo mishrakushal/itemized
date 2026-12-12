@@ -11,7 +11,7 @@ Pick the section for your agent.
 | Codex | `npx skills` | You add them to `.codex/hooks.json` |
 | Other agents | The skill or `AGENTS.md` | None. Soft mode, plus a git pre-push check |
 
-A hook is a command that the agent runs at a fixed point, for example before a tool call. itemized uses hooks to record your prompts and to guard test files. When the agent stops, a hook checks the ledger. Without hooks, itemized runs in soft mode: the agent follows the skill, but nothing blocks it.
+A hook is a command that Claude Code or Codex runs at a fixed point, for example before a tool call. The agent does not decide whether it runs. itemized uses hooks to record your prompts and to guard test files. When the agent stops, a hook checks the ledger. Without hooks, itemized runs in soft mode: the agent follows the skill, but nothing blocks it.
 
 ## Claude Code: plugin
 
@@ -122,6 +122,8 @@ chmod +x .git/hooks/pre-push
 ```
 
 Before each push, `verify --ci` runs every proof command again. It exits 1 while an item is not done, and git stops the push. If there is no ledger, it exits 0. It does not change the ledger.
+
+If `.git/hooks/pre-push` already exists, this command replaces it. In that case, add the `exec` line to your hook instead.
 
 A CI step can run the same command. But the ledger lives in `.itemized/`, and itemized tells git to ignore that folder. A CI job sees no ledger, so the step passes, unless you commit the ledger yourself.
 
