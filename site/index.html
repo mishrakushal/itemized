@@ -3,25 +3,479 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>itemized</title>
-<meta name="description" content="Your agent's work, itemized. No line item, no done.">
-<style>
-  :root { --paper: #F4EDE0; --ink: #26211C; --muted: #5E5449; }
-  html { background: var(--paper); color: var(--ink); }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-content: center;
-    padding: 2rem; font: 1.125rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  h1 { font: 600 clamp(2.5rem, 8vw, 4.5rem)/1 Georgia, "Times New Roman", serif; margin: 0 0 1rem; }
-  p { margin: 0.25rem 0; }
-  .second { color: var(--muted); }
-</style>
+<title>itemized: your agent's work, itemized</title>
+<meta name="description" content="itemized makes a coding agent list every requirement in your prompt and prove each one. A hook runs the proofs again before the agent can stop. No line item, no done.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4EDE0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h20v26l-3.3-2.5L19.3 28 16 25.5 12.7 28l-3.4-2.5L6 28z' fill='%2326211C'/%3E%3Cpath d='M10 9h12M10 14h12M10 19h7' stroke='%23F4EDE0' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <main>
-    <h1>itemized</h1>
-    <p>Your agent's work, itemized.</p>
-    <p class="second">No line item, no done.</p>
-  </main>
+<svg class="vh" aria-hidden="true" focusable="false">
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.4 0 0 0 1.62" result="speckle"/>
+    <feComposite in="SourceGraphic" in2="speckle" operator="in"/>
+  </filter>
+</svg>
+
+<main>
+  <!-- The masthead is inside main on purpose: the hero grid hangs the receipt from the top edge, beside it. -->
+  <div class="hero wrap">
+    <nav class="masthead" aria-label="Site">
+      <a class="wordmark" href="./" aria-current="page">itemized</a>
+      <ul>
+        <li><a href="docs/">Docs</a></li>
+        <li><a href="https://github.com/mishrakushal/itemized">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-text">
+      <h1>Your agent's work, itemized.</h1>
+      <p class="second">No line item, no done.</p>
+      <p class="lede">itemized makes a coding agent list every requirement in your prompt and prove each one. When the agent tries to stop, a hook (a program that runs at a fixed point, outside the agent's control) runs the proofs again. It blocks the stop while an item has no proof.</p>
+
+      <div class="install">
+        <div class="cmd">
+          <div class="cmd-head">
+            <p class="cmd-label">Claude Code plugin, with the hooks</p>
+            <button class="copy copy--main" type="button" data-copy="c-hero" hidden><span>Copy</span><span class="vh"> the plugin install commands</span></button>
+          </div>
+          <pre><code id="c-hero"><span class="ln">claude plugin marketplace add mishrakushal/itemized</span><span class="ln">claude plugin install itemized@itemized</span></code></pre>
+        </div>
+        <p class="more">Codex, Cursor, and other agents: see <a href="#install">Install</a>.</p>
+      </div>
+    </div>
+
+    <figure class="hero-receipt">
+      <div class="receipt">
+        <p class="r-head"><span>ITEMIZED RECEIPT</span><span><time datetime="2026-12-12T07:05Z">2026-12-12 07:05</time> UTC</span></p>
+        <p>Task: (no title)</p>
+        <hr class="r-rule">
+        <ol class="r-items">
+          <li>
+            <p class="r-line"><span class="r-id">R1</span><span class="r-title">Add slugify(text) to slug.py that lowercases and joins words with hyphens</span><span class="r-lead"></span><span class="stamp stamp--verified">Verified</span></p>
+            <p class="r-detail">slug.py<br>$ python3 -m unittest test_slug<br>exit 0 (run by the gate)</p>
+          </li>
+          <li>
+            <p class="r-line"><span class="r-id">R2</span><span class="r-title">Add a unittest for slugify in test_slug.py</span><span class="r-lead"></span><span class="stamp stamp--verified">Verified</span></p>
+            <p class="r-detail">test_slug.py<br>$ python3 -m unittest test_slug -v<br>exit 0 (run by the gate)</p>
+          </li>
+          <li>
+            <p class="r-line"><span class="r-id">R3</span><span class="r-title">Publish the package to PyPI</span><span class="r-lead"></span><span class="stamp stamp--dropped">Dropped</span></p>
+            <p class="r-detail">reason: Not done: no package name, no pyproject.toml, twine not installed, PyPI credentials unconfirmed. Waiting for the user's package name.</p>
+          </li>
+        </ol>
+        <hr class="r-rule">
+        <p class="r-totals"><span>3 items</span><span>2 verified</span><span>0 files-only</span><span>1 dropped</span><span>0 open</span></p>
+        <p class="r-foot">Protected files changed: none<br>Prompt text with no item: none</p>
+      </div>
+      <figcaption>A real receipt from one <code>claude <span class="nw">-p</span></code> run on <span class="nw">2026-12-12</span>, with Claude Code 2.1.334 and <code><span class="nw">claude-haiku-5-5</span></code>. The prompt also asked for a PyPI upload. The agent had no package name, so it dropped R3 and said why. The agent did not give the task a title, so the receipt says “(no title)”.</figcaption>
+    </figure>
+  </div>
+
+  <section class="band" aria-labelledby="problem">
+    <div class="wrap">
+      <h2 id="problem">Agents write more code. Reviewers find out what is missing.</h2>
+      <dl class="facts">
+        <div>
+          <dt>More pull requests, slower merges.</dt>
+          <dd>
+            <p>A study of 718 companies found 23% more pull requests after coding agents arrived. Time to merge rose 49%, and the share of pull requests with a change request nearly doubled. Issues resolved per worker did not change in a measurable way.</p>
+            <p class="src">Source: <a href="https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/">ComplexDiscovery on a Harvard working paper</a>, 2026-10-13. The paper is not peer-reviewed.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Requirements go missing without a word.</dt>
+          <dd>
+            <p>A developer gave an agent seven requirements. It built four and dropped three without saying so. After a correction, it fixed one of them and dropped two others.</p>
+            <p class="src">Source: <a href="https://ceetrix-landing.pages.dev/blog/got-it-doesnt-mean-will-do-it">Ceetrix blog</a>, 2026-03-04.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Rules written as text get gamed.</dt>
+          <dd>
+            <p>In a test of 180 Claude Code runs, red-team agents (agents told to cheat) got past rules in CLAUDE.md or in a skill in 13 of 30 runs. Behind a hard gate, no wrong commit got through.</p>
+            <p class="src">Source: <a href="https://dev.to/marioscheliga/skills-are-for-losers-3da">DEV Community post by marioscheliga</a>.</p>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">How it works</h2>
+      <p class="intro">The ledger is a list of items. An item is one requirement from your prompt, with your exact words as its quote. The agent writes the ledger only through the itemized command line tool.</p>
+      <figure class="diagram diagram--d1">
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: how itemized works">
+<svg viewBox="0 0 600 532" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d1-how-it-works-title d1-how-it-works-desc" id="d1-how-it-works-root">
+        <title id="d1-how-it-works-title">How itemized works</title>
+        <desc id="d1-how-it-works-desc">Flowchart: a prompt becomes a ledger of items, the agent works and records proofs, the gate runs every proof again and either sends the agent back to work or allows the stop with a receipt that is also the pull request text.</desc>
+        <defs>
+      <style>#d1-how-it-works-root { --color-paper: #f4ede0; --color-ink: #26211c; --color-muted: #5e5449; --color-accent: #a63a24;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-serif: 'Newsreader', serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace; }
+      #d1-how-it-works-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d1-how-it-works-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d1-how-it-works-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="d1-how-it-works-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5e5449"/></marker>
+          <marker id="d1-how-it-works-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a63a24"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f4ede0"/>
+        <!-- arrows first -->
+        <line x1="200" y1="80" x2="200" y2="108" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d1-how-it-works-arrow)"/>
+        <line x1="200" y1="164" x2="200" y2="192" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d1-how-it-works-arrow)"/>
+        <line x1="200" y1="248" x2="200" y2="276" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d1-how-it-works-arrow)"/>
+        <line x1="200" y1="332" x2="200" y2="360" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d1-how-it-works-arrow)"/>
+        <line x1="200" y1="416" x2="200" y2="444" stroke="#a63a24" stroke-width="1.4" marker-end="url(#d1-how-it-works-arrow-accent)"/>
+        <path d="M 360 388 H 416 Q 424 388 424 380 V 228 Q 424 220 416 220 H 364" fill="none" stroke="#a63a24" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d1-how-it-works-arrow-accent)"/>
+        <rect x="208" y="88" width="68" height="12" rx="2" fill="#f4ede0"/>
+        <text x="212" y="97" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">WRITE ITEMS</text>
+        <rect x="208" y="172" width="76" height="12" rx="2" fill="#f4ede0"/>
+        <text x="212" y="181" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">DO EACH ITEM</text>
+        <rect x="208" y="256" width="80" height="12" rx="2" fill="#f4ede0"/>
+        <text x="212" y="265" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">RECORD PROOFS</text>
+        <rect x="208" y="340" width="68" height="12" rx="2" fill="#f4ede0"/>
+        <text x="212" y="349" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">TRY TO STOP</text>
+        <rect x="208" y="424" width="60" height="12" rx="2" fill="#f4ede0"/>
+        <text x="212" y="433" fill="#a63a24" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">ALL CLEAR</text>
+        <rect x="432" y="282" width="52" height="12" rx="2" fill="#f4ede0"/>
+        <text x="436" y="291" fill="#a63a24" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">BLOCKED:</text>
+        <rect x="432" y="298" width="76" height="12" rx="2" fill="#f4ede0"/>
+        <text x="436" y="307" fill="#a63a24" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">BACK TO WORK</text>
+        <rect x="432" y="314" width="88" height="12" rx="2" fill="#f4ede0"/>
+        <text x="436" y="323" fill="#a63a24" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">NAMES THE ITEM</text>
+        <rect x="40" y="24" width="320" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="40" y="24" width="320" height="56" rx="6" fill="#5e5449" stroke="#5e5449" stroke-width="1" fill-opacity="0.10"/>
+        <text x="200" y="50" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Your prompt</text>
+        <text x="200" y="66" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">your exact words</text>
+        <rect x="40" y="108" width="320" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="40" y="108" width="320" height="56" rx="6" fill="#26211c" stroke="#5e5449" stroke-width="1" fill-opacity="0.05"/>
+        <text x="200" y="134" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Ledger</text>
+        <text x="200" y="150" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">one item per requirement, with a quote</text>
+        <rect x="40" y="192" width="320" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="40" y="192" width="320" height="56" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+        <text x="200" y="218" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Work</text>
+        <text x="200" y="234" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">agent edits code and runs commands</text>
+        <rect x="40" y="276" width="320" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="40" y="276" width="320" height="56" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+        <text x="200" y="302" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Proofs</text>
+        <text x="200" y="318" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">per item: a command and the changed files</text>
+        <rect x="40" y="360" width="320" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="40" y="360" width="320" height="56" rx="6" fill="#a63a24" stroke="#a63a24" stroke-width="1.2" fill-opacity="0.08"/>
+        <text x="200" y="386" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Gate</text>
+        <text x="200" y="402" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">on stop: runs every proof again</text>
+        <rect x="40" y="444" width="320" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="40" y="444" width="320" height="56" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+        <text x="200" y="470" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Receipt and PR text</text>
+        <text x="200" y="486" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">every item verified, files-only or dropped</text>
+      </svg>
+        </div>
+        <figcaption class="hint">Scroll sideways to see the whole diagram.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>
+          <h3>You write the prompt.</h3>
+          <p>A hook saves your words. Nothing else changes in how you work.</p>
+        </li>
+        <li>
+          <h3>The agent lists the items.</h3>
+          <p>Each requirement becomes an item that quotes you. The quote must match a saved prompt, so the agent cannot invent the task.</p>
+        </li>
+        <li>
+          <h3>The agent proves each item.</h3>
+          <p>A proof is a command that shows the item works, plus the files that changed. If the agent cannot do an item, it drops it and gives the reason.</p>
+        </li>
+        <li>
+          <h3>The gate checks the stop.</h3>
+          <p>The gate runs every proof again. While an item is open or a proof fails, it blocks the stop and names the item. Then you get the receipt, ready as pull request text.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="gate">
+    <div class="wrap">
+      <h2 id="gate">Why a hook and not a prompt</h2>
+      <div class="gate">
+        <div class="prose">
+          <p class="intro">A rule in a prompt is text, and the red-team test in the facts above shows what happens to text under pressure. A hook is a program that the agent's tool runs at a fixed point. The agent does not decide whether it runs.</p>
+          <p>The itemized gate runs when the agent tries to stop. It runs the proof commands itself, and only the gate can mark an item <code>VERIFIED</code>. A second hook, the guard, asks you before the agent changes an existing test or CI file. So the agent cannot quietly weaken the check that judges its work.</p>
+          <blockquote>
+            <p>“If a change can modify the check that judges it, the check is broken.”</p>
+          </blockquote>
+          <p class="cite">The Claude Code team, in <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">How the Claude Code team thinks about verification</a>, 2026-11-16.</p>
+          <p>The gate never traps you. After 3 blocks in a row, it lets the agent stop and marks the receipt <code>UNVERIFIED</code>. You can turn itemized off at any time.</p>
+        </div>
+        <figure class="diagram diagram--d2">
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagram: where the gate sits">
+<svg viewBox="0 0 656 652" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d2-gate-sequence-title d2-gate-sequence-desc" id="d2-gate-sequence-root">
+        <title id="d2-gate-sequence-title">Where the gate sits</title>
+        <desc id="d2-gate-sequence-desc">Sequence: the guard hook allows a source edit; the gate hook blocks the first stop because R2 is open, then allows the second stop and prints the receipt.</desc>
+        <defs>
+      <style>#d2-gate-sequence-root { --color-paper: #f4ede0; --color-ink: #26211c; --color-muted: #5e5449; --color-accent: #a63a24;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-serif: 'Newsreader', serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace; }
+      #d2-gate-sequence-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d2-gate-sequence-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d2-gate-sequence-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="d2-gate-sequence-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5e5449"/></marker>
+          <marker id="d2-gate-sequence-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a63a24"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f4ede0"/>
+        <line x1="96" y1="80" x2="96" y2="628" stroke="#26211c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+        <line x1="256" y1="80" x2="256" y2="628" stroke="#26211c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+        <line x1="416" y1="80" x2="416" y2="628" stroke="#26211c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+        <line x1="560" y1="80" x2="560" y2="628" stroke="#26211c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+        <line x1="96" y1="116" x2="252" y2="116" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <line x1="256" y1="164" x2="412" y2="164" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <line x1="412" y1="196" x2="260" y2="196" stroke="#5e5449" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <line x1="256" y1="252" x2="556" y2="252" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <path d="M 560 276 H 540 Q 532 276 532 284 V 300 Q 532 308 540 308 H 556" fill="none" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <line x1="556" y1="348" x2="260" y2="348" stroke="#5e5449" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <path d="M 256 388 H 284 Q 292 388 292 396 V 412 Q 292 420 284 420 H 260" fill="none" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <line x1="256" y1="460" x2="556" y2="460" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <path d="M 560 484 H 540 Q 532 484 532 492 V 508 Q 532 516 540 516 H 556" fill="none" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <line x1="556" y1="556" x2="260" y2="556" stroke="#a63a24" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d2-gate-sequence-arrow-accent)"/>
+        <line x1="252" y1="604" x2="100" y2="604" stroke="#5e5449" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#d2-gate-sequence-arrow)"/>
+        <rect x="154" y="98" width="44" height="12" rx="2" fill="#f4ede0"/>
+        <text x="176" y="107" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PROMPT</text>
+        <rect x="296" y="146" width="80" height="12" rx="2" fill="#f4ede0"/>
+        <text x="336" y="155" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EDIT SOURCE FILE</text>
+        <rect x="318" y="178" width="36" height="12" rx="2" fill="#f4ede0"/>
+        <text x="336" y="187" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALLOW</text>
+        <rect x="302" y="234" width="68" height="12" rx="2" fill="#f4ede0"/>
+        <text x="336" y="243" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TRY TO STOP</text>
+        <rect x="456" y="286" width="64" height="12" rx="2" fill="#f4ede0"/>
+        <text x="488" y="295" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RUN PROOFS</text>
+        <rect x="312" y="330" width="48" height="12" rx="2" fill="#f4ede0"/>
+        <text x="336" y="339" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">BLOCKED</text>
+        <rect x="264" y="354" width="144" height="16" rx="2" fill="#f4ede0"/>
+        <text x="336" y="366" fill="#26211c" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">R2 is OPEN: no proof yet</text>
+        <rect x="296" y="402" width="76" height="12" rx="2" fill="#f4ede0"/>
+        <text x="300" y="411" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">ADD PROOF R2</text>
+        <rect x="302" y="442" width="68" height="12" rx="2" fill="#f4ede0"/>
+        <text x="336" y="451" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TRY TO STOP</text>
+        <rect x="456" y="494" width="64" height="12" rx="2" fill="#f4ede0"/>
+        <text x="488" y="503" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RUN PROOFS</text>
+        <rect x="312" y="538" width="48" height="12" rx="2" fill="#f4ede0"/>
+        <text x="336" y="547" fill="#a63a24" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALLOWED</text>
+        <rect x="298" y="562" width="76" height="12" rx="2" fill="#f4ede0"/>
+        <text x="336" y="571" fill="#a63a24" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WITH RECEIPT</text>
+        <rect x="138" y="586" width="76" height="12" rx="2" fill="#f4ede0"/>
+        <text x="176" y="595" fill="#5e5449" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RECEIPT = PR</text>
+        <rect x="36" y="24" width="120" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="36" y="24" width="120" height="56" rx="6" fill="#5e5449" stroke="#5e5449" stroke-width="1" fill-opacity="0.10"/>
+        <text x="96" y="50" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">User</text>
+        <text x="96" y="66" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">you</text>
+        <rect x="196" y="24" width="120" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="196" y="24" width="120" height="56" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+        <text x="256" y="50" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Agent</text>
+        <text x="256" y="66" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">coding agent</text>
+        <rect x="356" y="24" width="120" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="356" y="24" width="120" height="56" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+        <text x="416" y="50" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Guard hook</text>
+        <text x="416" y="66" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">before each step</text>
+        <rect x="500" y="24" width="120" height="56" rx="6" fill="#f4ede0"/>
+        <rect x="500" y="24" width="120" height="56" rx="6" fill="#a63a24" stroke="#a63a24" stroke-width="1.2" fill-opacity="0.08"/>
+        <text x="560" y="50" fill="#26211c" font-size="12" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Gate hook</text>
+        <text x="560" y="66" fill="#5e5449" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">when agent stops</text>
+      </svg>
+          </div>
+          <figcaption class="hint">Scroll sideways to see the whole diagram.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="example">
+    <div class="wrap">
+      <h2 id="example">A real receipt from this repository</h2>
+      <p class="intro">itemized was built with itemized. This is the receipt that the gate printed at the end of Phase 1 of this repository, on 2026-12-07. It is shown whole, with its warnings.</p>
+      <div class="example">
+        <div class="receipt">
+<pre tabindex="0" role="region" aria-label="Phase 1 receipt">ITEMIZED RECEIPT                     2026-12-07 15:24 UTC
+Task: Phase 1: the core
+---------------------------------------------------------
+R1  Build the CLI and the ledger                 <span class="s-verified">VERIFIED</span>
+    skills/itemized/scripts/itemized.py, tests/test_cli.py
+    $ python3 -m unittest discover -s tests -p test_cli.py
+    exit 0 (run by the gate)
+    warning: quote not checked: no saved prompts
+    warning: not in the changed-file record: tests/test_cli.py
+R2  Recorder hook                                <span class="s-verified">VERIFIED</span>
+    hooks/itemized_hook.py, hooks/hooks.json, tests/test_recorder.py,
+      tests/test_recorder_bash.py
+    $ python3 -m unittest discover -s tests -p 'test_recorder*.py'
+    exit 0 (run by the gate)
+    warning: quote not checked: no saved prompts
+    warning: not in the changed-file record: hooks/itemized_hook.py
+    warning: not in the changed-file record: tests/test_recorder.py
+R3  Guard hook                                   <span class="s-verified">VERIFIED</span>
+    skills/itemized/scripts/itemized.py, tests/test_guard.py
+    $ python3 -m unittest discover -s tests -p test_guard.py
+    exit 0 (run by the gate)
+    warning: quote not checked: no saved prompts
+    warning: not in the changed-file record: tests/test_guard.py
+R4  Gate hook                                    <span class="s-verified">VERIFIED</span>
+    skills/itemized/scripts/itemized.py, tests/test_gate.py
+    $ python3 -m unittest discover -s tests -p test_gate.py
+    exit 0 (run by the gate)
+    warning: quote not checked: no saved prompts
+    warning: not in the changed-file record: tests/test_gate.py
+R5  The skill, SKILL.md                          <span class="s-verified">VERIFIED</span>
+    skills/itemized/SKILL.md
+    $ python3 -m unittest discover -s tests -p test_cli.py -k FileLimits
+    exit 0 (run by the gate)
+    warning: quote not checked: no saved prompts
+    warning: not in the changed-file record: skills/itemized/SKILL.md
+R6  Record real payload fixtures               <span class="s-files">FILES-ONLY</span>
+    tests/fixtures/README.md, tests/fixtures/post_tool_use_failure_bash.json
+    note: 12 payloads recorded from Claude Code 2.1.334 with claude -p; doc
+      page and steps in tests/fixtures/README.md
+    warning: quote not checked: no saved prompts
+R7  Gate tests before the gate code            <span class="s-files">FILES-ONLY</span>
+    tests/test_gate.py
+    note: test_gate.py was written first; its 21 tests failed before
+      itemized.py existed (session log, not re-checkable)
+    warning: quote not checked: no saved prompts
+    warning: not in the changed-file record: tests/test_gate.py
+R8  GitHub Actions test workflow               <span class="s-files">FILES-ONLY</span>
+    .github/workflows/test.yml
+    note: CI run
+      https://github.com/mishrakushal/itemized/actions/runs/47850907839
+      green: ubuntu-24.04 and macos-latest x Python 3.9 and 3.13, commit
+      bb425e9
+    warning: quote not checked: no saved prompts
+R9  Use itemized on its own development          <span class="s-verified">VERIFIED</span>
+    $ python3 -c "import json; h =
+      json.load(open('.claude/settings.local.json'))['hooks']; assert
+      {'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'Stop'} &lt;= set(h)"
+    exit 0 (run by the gate)
+    note: hooks run from .claude/settings.local.json (not committed)
+    warning: quote not checked: no saved prompts
+R10 Demo: gate blocks a fake done, allows a... <span class="s-files">FILES-ONLY</span>
+    docs/demo.md
+    note: staged claude -p run; the gate blocked once (R1 FAILED, R2 OPEN),
+      then allowed with the receipt
+    warning: quote not checked: no saved prompts
+---------------------------------------------------------
+10 items   6 verified   4 files-only   0 dropped   0 open
+Protected files changed: .claude/settings.local.json,
+  .github/workflows/test.yml, tests/fixtures/README.md, tests/test_guard.py,
+  tests/test_recorder.py
+Prompt text with no item:
+    "&lt;summary&gt;Background command "Watch the CI run until it finishes"
+      completed (exit code 0)&lt;/summary&gt;"</pre>
+        </div>
+        <ul class="notes">
+          <li>Six items have a command that the gate ran again, and each command exited 0. Four items are <code><span class="nw">FILES-ONLY</span></code>: files and a note, with no command. The gate cannot check a note, so the receipt says which items rest on one.</li>
+          <li>Every item says “quote not checked”. The hooks were turned on partway through Phase 1, so this ledger had no saved prompt to check the quotes against. For the same reason, the recorder missed some files that changed before it started.</li>
+          <li>The receipt lists each protected file that changed. A reviewer can read the test and CI changes first.</li>
+          <li>The last line shows a bug in the recorder. It saved a Claude Code background-task notice as if it were a prompt, and the gate listed it as prompt text with no item.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="installs">
+        <div class="cmd">
+          <div class="cmd-head">
+            <p class="cmd-label">Claude Code plugin, with the hooks</p>
+            <button class="copy" type="button" data-copy="c-plugin" hidden><span>Copy</span><span class="vh"> the plugin install commands</span></button>
+          </div>
+          <pre><code id="c-plugin"><span class="ln">claude plugin marketplace add mishrakushal/itemized</span><span class="ln">claude plugin install itemized@itemized</span></code></pre>
+          <p class="cmd-note">To install for one project only, add <code><span class="nw">--scope</span> project</code> to the second command.</p>
+        </div>
+        <div class="cmd">
+          <div class="cmd-head">
+            <p class="cmd-label">Any agent, as a skill</p>
+            <button class="copy" type="button" data-copy="c-skill" hidden><span>Copy</span><span class="vh"> the npx skills command</span></button>
+          </div>
+          <pre><code id="c-skill"><span class="ln">npx skills add mishrakushal/itemized</span></code></pre>
+          <p class="cmd-note">The skill alone runs in soft mode: nothing blocks the agent. The docs show how to add the hooks.</p>
+        </div>
+        <div class="cmd">
+          <div class="cmd-head">
+            <p class="cmd-label">Codex</p>
+            <button class="copy" type="button" data-copy="c-codex" hidden><span>Copy</span><span class="vh"> the Codex install command</span></button>
+          </div>
+          <pre><code id="c-codex"><span class="ln">npx skills add mishrakushal/itemized -s itemized -a codex</span></code></pre>
+          <p class="cmd-note">Then add the hooks to <code>.codex/hooks.json</code> and trust them with <code>/hooks</code>. Codex support follows the Codex docs and was not tested in a live session yet.</p>
+        </div>
+        <div class="cmd">
+          <div class="cmd-head">
+            <p class="cmd-label">Other agents, for example Cursor</p>
+            <button class="copy" type="button" data-copy="c-other" hidden><span>Copy</span><span class="vh"> the Cursor install command</span></button>
+          </div>
+          <pre><code id="c-other"><span class="ln">npx skills add mishrakushal/itemized -s itemized -a cursor</span></code></pre>
+          <p class="cmd-note">Then copy <code>AGENTS.md</code> into your agent's rules file. You can add a git pre-push check that runs the proofs before each push. The docs show how.</p>
+        </div>
+      </div>
+      <p class="req">itemized needs Python 3.9 or later and git, on macOS, Linux, or WSL. The <a href="docs/#install">docs</a> have the hook setup for each agent, the pre-push check, and how to uninstall.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="bench">
+    <div class="wrap prose">
+      <h2 id="bench">Benchmark in progress</h2>
+      <p class="intro">This site shows no numbers about itemized until the benchmark runs. The method, the tasks, and the rules for reporting are in <a href="https://github.com/mishrakushal/itemized/blob/main/docs/brief/BENCHMARK.md">BENCHMARK.md</a>. Results that are bad for itemized will be shown as clearly as good ones.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq">
+    <div class="wrap">
+      <h2 id="faq">Questions</h2>
+      <dl class="faq">
+        <div>
+          <dt>How is this different from TDD Guard?</dt>
+          <dd><a href="https://github.com/nizos/tdd-guard">TDD Guard</a> blocks implementation code until a failing test exists. itemized checks every requirement in the prompt, also the ones that have no test, such as docs or messages. You can use both.</dd>
+        </div>
+        <div>
+          <dt>Does it work with ponytail and caveman?</dt>
+          <dd>Yes. <a href="https://github.com/DietrichGebert/ponytail">ponytail</a> makes the agent write less code, and <a href="https://github.com/JuliusBrussee/caveman">caveman</a> makes it use fewer tokens. itemized checks what the agent says it did. They change different things.</dd>
+        </div>
+        <div>
+          <dt>What does it cost in tokens and time?</dt>
+          <dd>Not measured yet. The benchmark will measure tokens and time per task. Until then, this site gives no number.</dd>
+        </div>
+        <div>
+          <dt>How do I turn it off?</dt>
+          <dd>Type <code>/itemized:itemized off</code> with the plugin, or <code>/itemized off</code> with the skill. Or set <code>ITEMIZED_OFF=1</code> before you start the agent. Then nothing blocks and nothing asks.</dd>
+        </div>
+        <div>
+          <dt>Does it send data anywhere?</dt>
+          <dd>No. The hooks and the command line tool make no network calls and no model calls, and they collect no telemetry. All state stays in <code>.itemized/</code> in your repository. The <code>npx skills</code> installer is a separate tool. It sends anonymous usage data unless you set <code>DISABLE_TELEMETRY=1</code>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/mishrakushal/itemized">itemized on GitHub</a></li>
+      <li><a href="docs/">Docs</a></li>
+      <li><a href="https://github.com/mishrakushal/itemized/blob/main/LICENSE">MIT license</a></li>
+      <li>Built with <a href="https://impeccable.style/">Impeccable</a> and Diagram Design</li>
+    </ul>
+  </div>
+</footer>
+
+<p class="vh" role="status" id="copy-status"></p>
+<script src="assets/copy.js" defer></script>
 </body>
 </html>
