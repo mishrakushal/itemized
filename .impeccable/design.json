@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T09:21:31+00:00",
+  "title": "Design System: itemized",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(94.8% 0.019 83)",
+        "tonalRamp": [
+          "oklch(15% 0.008 83)",
+          "oklch(25% 0.011 83)",
+          "oklch(35% 0.013 83)",
+          "oklch(45% 0.016 83)",
+          "oklch(55% 0.019 83)",
+          "oklch(65% 0.016 83)",
+          "oklch(80% 0.012 83)",
+          "oklch(95% 0.008 83)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Receipt Paper",
+        "canonical": "oklch(91.0% 0.026 82)",
+        "tonalRamp": [
+          "oklch(15% 0.011 82)",
+          "oklch(25% 0.015 82)",
+          "oklch(35% 0.018 82)",
+          "oklch(45% 0.022 82)",
+          "oklch(55% 0.026 82)",
+          "oklch(65% 0.022 82)",
+          "oklch(80% 0.017 82)",
+          "oklch(95% 0.011 82)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(83.8% 0.036 81)",
+        "tonalRamp": [
+          "oklch(15% 0.015 81)",
+          "oklch(25% 0.02 81)",
+          "oklch(35% 0.026 81)",
+          "oklch(45% 0.031 81)",
+          "oklch(55% 0.036 81)",
+          "oklch(65% 0.031 81)",
+          "oklch(80% 0.023 81)",
+          "oklch(95% 0.015 81)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(25.2% 0.012 67)",
+        "tonalRamp": [
+          "oklch(15% 0.005 67)",
+          "oklch(25% 0.007 67)",
+          "oklch(35% 0.009 67)",
+          "oklch(45% 0.01 67)",
+          "oklch(55% 0.012 67)",
+          "oklch(65% 0.01 67)",
+          "oklch(80% 0.008 67)",
+          "oklch(95% 0.005 67)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(45.2% 0.022 70)",
+        "tonalRamp": [
+          "oklch(15% 0.009 70)",
+          "oklch(25% 0.012 70)",
+          "oklch(35% 0.016 70)",
+          "oklch(45% 0.019 70)",
+          "oklch(55% 0.022 70)",
+          "oklch(65% 0.019 70)",
+          "oklch(80% 0.014 70)",
+          "oklch(95% 0.009 70)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Stamp Red",
+        "canonical": "oklch(49.9% 0.147 33)",
+        "tonalRamp": [
+          "oklch(15% 0.061 33)",
+          "oklch(25% 0.083 33)",
+          "oklch(35% 0.104 33)",
+          "oklch(45% 0.126 33)",
+          "oklch(55% 0.147 33)",
+          "oklch(65% 0.126 33)",
+          "oklch(80% 0.094 33)",
+          "oklch(95% 0.061 33)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Receipt White",
+        "canonical": "oklch(98.9% 0.011 85)",
+        "tonalRamp": [
+          "oklch(15% 0.005 85)",
+          "oklch(25% 0.006 85)",
+          "oklch(35% 0.008 85)",
+          "oklch(45% 0.009 85)",
+          "oklch(55% 0.011 85)",
+          "oklch(65% 0.009 85)",
+          "oklch(80% 0.007 85)",
+          "oklch(95% 0.005 85)"
+        ]
+      },
+      "link": {
+        "role": "secondary",
+        "displayName": "Ledger Blue",
+        "canonical": "oklch(44.5% 0.088 252)",
+        "tonalRamp": [
+          "oklch(15% 0.037 252)",
+          "oklch(25% 0.05 252)",
+          "oklch(35% 0.062 252)",
+          "oklch(45% 0.075 252)",
+          "oklch(55% 0.088 252)",
+          "oklch(65% 0.075 252)",
+          "oklch(80% 0.056 252)",
+          "oklch(95% 0.037 252)"
+        ]
+      },
+      "verified": {
+        "role": "tertiary",
+        "displayName": "Proof Green",
+        "canonical": "oklch(47.4% 0.086 155)",
+        "tonalRamp": [
+          "oklch(15% 0.036 155)",
+          "oklch(25% 0.048 155)",
+          "oklch(35% 0.061 155)",
+          "oklch(45% 0.073 155)",
+          "oklch(55% 0.086 155)",
+          "oklch(65% 0.073 155)",
+          "oklch(80% 0.055 155)",
+          "oklch(95% 0.036 155)"
+        ]
+      },
+      "dropped": {
+        "role": "tertiary",
+        "displayName": "Ochre Drop",
+        "canonical": "oklch(48.9% 0.107 63)",
+        "tonalRamp": [
+          "oklch(15% 0.045 63)",
+          "oklch(25% 0.06 63)",
+          "oklch(35% 0.076 63)",
+          "oklch(45% 0.091 63)",
+          "oklch(55% 0.107 63)",
+          "oklch(65% 0.091 63)",
+          "oklch(80% 0.068 63)",
+          "oklch(95% 0.045 63)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing h1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 on the landing page; docs h2 is a smaller clamp."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step titles and docs h3."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All prose, 60 to 68ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Command box labels and the docs contents heading."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Receipts and code blocks, tabular numbers."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Uppercase rubber stamps on the receipt."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "stamp-land",
+        "value": "560ms cubic-bezier(0.16, 1, 0.3, 1) 650ms both",
+        "purpose": "The only animation: the hero DROPPED stamp scales from 1.7 to 1 and fades in once. Runs only under prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "steps-2col",
+        "value": "46rem"
+      },
+      {
+        "name": "table-code-nowrap",
+        "value": "48rem"
+      },
+      {
+        "name": "facts-split",
+        "value": "52rem"
+      },
+      {
+        "name": "hero-faq-docs",
+        "value": "62rem"
+      },
+      {
+        "name": "diagram-hint-max",
+        "value": "66rem"
+      },
+      {
+        "name": "wide",
+        "value": "70rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy-primary",
+      "description": "The one stamp-red action: copy the hero install command.",
+      "html": "<button class=\"ds-copy ds-copy--main\" type=\"button\">Copy</button>",
+      "css": ":root{--paper:#F4EDE0;--paper-2:#EAE0CE;--rule:#D6C8B0;--ink:#26211C;--muted:#5E5449;--accent:#A63A24;--on-accent:#FFFBF3;--link:#2D5683;--verified:#2E6A46;--dropped:#8A500B;--text:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono','Courier New',monospace;--display:'Newsreader',Georgia,serif}.ds-copy{min-height:2.25rem;min-width:4.5rem;padding:.5rem .875rem;font:600 .8125rem/1 var(--text);letter-spacing:.01em;color:var(--ink);background:transparent;border:1px solid var(--muted);border-radius:2px;cursor:pointer}.ds-copy:hover{background:var(--paper);border-color:var(--ink)}.ds-copy:active{transform:translateY(1px)}.ds-copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.ds-copy--main{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}.ds-copy--main:hover{background:var(--ink);border-color:var(--ink)}"
+    },
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Secondary copy button on every other command box.",
+      "html": "<button class=\"ds-copy\" type=\"button\">Copy</button>",
+      "css": ":root{--paper:#F4EDE0;--paper-2:#EAE0CE;--rule:#D6C8B0;--ink:#26211C;--muted:#5E5449;--accent:#A63A24;--on-accent:#FFFBF3;--link:#2D5683;--verified:#2E6A46;--dropped:#8A500B;--text:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono','Courier New',monospace;--display:'Newsreader',Georgia,serif}.ds-copy{min-height:2.25rem;min-width:4.5rem;padding:.5rem .875rem;font:600 .8125rem/1 var(--text);letter-spacing:.01em;color:var(--ink);background:transparent;border:1px solid var(--muted);border-radius:2px;cursor:pointer}.ds-copy:hover{background:var(--paper);border-color:var(--ink)}.ds-copy:active{transform:translateY(1px)}.ds-copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.ds-copy--main{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}.ds-copy--main:hover{background:var(--ink);border-color:var(--ink)}"
+    },
+    {
+      "name": "Command Box",
+      "kind": "card",
+      "refersTo": "cmd-box",
+      "description": "Receipt-paper box with a label, a copy button, and $-prefixed command lines.",
+      "html": "<div class=\"ds-cmd\"><div class=\"ds-cmd-head\"><p class=\"ds-cmd-label\">Claude Code plugin, with the hooks</p><button class=\"ds-copy ds-copy--main\" type=\"button\">Copy</button></div><pre><span class=\"ds-ln\">claude plugin marketplace add mishrakushal/itemized</span><span class=\"ds-ln\">claude plugin install itemized@itemized</span></pre></div>",
+      "css": ":root{--paper:#F4EDE0;--paper-2:#EAE0CE;--rule:#D6C8B0;--ink:#26211C;--muted:#5E5449;--accent:#A63A24;--on-accent:#FFFBF3;--link:#2D5683;--verified:#2E6A46;--dropped:#8A500B;--text:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono','Courier New',monospace;--display:'Newsreader',Georgia,serif}.ds-copy{min-height:2.25rem;min-width:4.5rem;padding:.5rem .875rem;font:600 .8125rem/1 var(--text);letter-spacing:.01em;color:var(--ink);background:transparent;border:1px solid var(--muted);border-radius:2px;cursor:pointer}.ds-copy:hover{background:var(--paper);border-color:var(--ink)}.ds-copy:active{transform:translateY(1px)}.ds-copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.ds-copy--main{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}.ds-copy--main:hover{background:var(--ink);border-color:var(--ink)}.ds-cmd{background:var(--paper-2);border:1px solid var(--rule);border-radius:3px;color:var(--ink);font-family:var(--text)}.ds-cmd-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .5rem 0 1rem;min-height:2.75rem}.ds-cmd-label{margin:0;font-size:.875rem;font-weight:600}.ds-cmd pre{margin:0;padding:.5rem 1rem .875rem;font:400 .875rem/1.65 var(--mono);white-space:pre-wrap}.ds-ln{display:block;padding-left:2ch;text-indent:-2ch}.ds-ln::before{content:'$ ';color:var(--muted)}"
+    },
+    {
+      "name": "Receipt",
+      "kind": "custom",
+      "refersTo": "receipt",
+      "description": "Signature mono tape with torn edges, dotted leaders, and stamps. Hero and example section only.",
+      "html": "<div class=\"ds-receipt\"><p class=\"ds-r-head\"><span>ITEMIZED RECEIPT</span><span>2026-12-12 07:05 UTC</span></p><hr class=\"ds-r-rule\"><p class=\"ds-r-line\"><span>R1</span><span>Add slugify(text) to slug.py</span><span class=\"ds-r-lead\"></span><span class=\"ds-stamp ds-stamp--verified\">Verified</span></p><p class=\"ds-r-line\"><span>R3</span><span>Publish the package to PyPI</span><span class=\"ds-r-lead\"></span><span class=\"ds-stamp ds-stamp--dropped\">Dropped</span></p><hr class=\"ds-r-rule\"><p class=\"ds-r-head\"><span>3 items</span><span>2 verified</span><span>1 dropped</span></p></div>",
+      "css": ":root{--paper:#F4EDE0;--paper-2:#EAE0CE;--rule:#D6C8B0;--ink:#26211C;--muted:#5E5449;--accent:#A63A24;--on-accent:#FFFBF3;--link:#2D5683;--verified:#2E6A46;--dropped:#8A500B;--text:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono','Courier New',monospace;--display:'Newsreader',Georgia,serif}.ds-stamp{display:inline-block;padding:.3em .5em .25em;font:600 .6875rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:2px solid currentColor;border-radius:3px;transform:rotate(var(--tilt,-3deg))}.ds-stamp--verified{color:var(--verified);--tilt:-2.5deg}.ds-stamp--dropped{color:var(--dropped);--tilt:3.5deg}.ds-receipt{--tooth:7px;max-width:27rem;padding:calc(var(--tooth) + 1.5rem) 1.5rem calc(var(--tooth) + 1.75rem);background:var(--paper-2);color:var(--ink);font:400 .8125rem/1.6 var(--mono);font-variant-numeric:tabular-nums;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--tooth)) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--tooth)) 51% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--tooth)) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--tooth)) 51% repeat-x}.ds-receipt p{margin:0}.ds-r-head{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:2ch;font-weight:600}.ds-r-rule{height:0;margin:.875rem 0;border:0;border-top:1px dashed var(--muted)}.ds-r-line{display:flex;align-items:last baseline;gap:1ch;margin-top:1.125rem!important}.ds-r-lead{flex:1 1 1.5rem;min-width:1.5rem;height:3px;background:radial-gradient(circle,var(--muted) .8px,#0000 1.2px) 0 0/6px 3px repeat-x}"
+    },
+    {
+      "name": "Stamp",
+      "kind": "chip",
+      "refersTo": "stamp-verified",
+      "description": "Rotated rubber stamp for VERIFIED and DROPPED. The live site adds the #ink SVG filter for uneven ink.",
+      "html": "<span class=\"ds-stamp ds-stamp--verified\">Verified</span> <span class=\"ds-stamp ds-stamp--dropped\">Dropped</span>",
+      "css": ":root{--paper:#F4EDE0;--paper-2:#EAE0CE;--rule:#D6C8B0;--ink:#26211C;--muted:#5E5449;--accent:#A63A24;--on-accent:#FFFBF3;--link:#2D5683;--verified:#2E6A46;--dropped:#8A500B;--text:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono','Courier New',monospace;--display:'Newsreader',Georgia,serif}.ds-stamp{display:inline-block;padding:.3em .5em .25em;font:600 .6875rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:2px solid currentColor;border-radius:3px;transform:rotate(var(--tilt,-3deg))}.ds-stamp--verified{color:var(--verified);--tilt:-2.5deg}.ds-stamp--dropped{color:var(--dropped);--tilt:3.5deg}"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Serif wordmark and plain ink text links; underline on hover and on the current page.",
+      "html": "<nav class=\"ds-mast\"><a class=\"ds-word\" href=\"#\">itemized</a><ul><li><a href=\"#\" aria-current=\"page\">Docs</a></li><li><a href=\"#\">GitHub</a></li></ul></nav>",
+      "css": ":root{--paper:#F4EDE0;--paper-2:#EAE0CE;--rule:#D6C8B0;--ink:#26211C;--muted:#5E5449;--accent:#A63A24;--on-accent:#FFFBF3;--link:#2D5683;--verified:#2E6A46;--dropped:#8A500B;--text:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono','Courier New',monospace;--display:'Newsreader',Georgia,serif}.ds-mast{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:2.25rem;padding-block:1.5rem;background:var(--paper)}.ds-word{font:400 1.75rem/1 var(--display);letter-spacing:-.01em;color:var(--ink);text-decoration:none}.ds-mast ul{display:flex;gap:1.5rem;list-style:none;padding:0;margin:0;font:400 .9375rem var(--text)}.ds-mast ul a{display:inline-block;padding-block:.25rem;color:var(--ink);text-decoration:none}.ds-mast ul a:hover,.ds-mast ul a[aria-current]{text-decoration:underline;text-decoration-thickness:1px}.ds-mast a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Inline Code and Code Block",
+      "kind": "card",
+      "refersTo": "code-block",
+      "description": "Receipt-paper chip for inline code; bordered block for multi-line code.",
+      "html": "<p class=\"ds-p\">Run <code class=\"ds-ic\">/itemized off</code> to stop the gate.</p><pre class=\"ds-pre\">npx skills add mishrakushal/itemized -s itemized -a claude-code</pre>",
+      "css": ":root{--paper:#F4EDE0;--paper-2:#EAE0CE;--rule:#D6C8B0;--ink:#26211C;--muted:#5E5449;--accent:#A63A24;--on-accent:#FFFBF3;--link:#2D5683;--verified:#2E6A46;--dropped:#8A500B;--text:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono','Courier New',monospace;--display:'Newsreader',Georgia,serif}.ds-p{font:400 1.0625rem/1.6 var(--text);color:var(--ink)}.ds-ic{font:400 .875em var(--mono);background:var(--paper-2);padding:.1em .35em;border-radius:2px}.ds-pre{padding:1rem;background:var(--paper-2);border:1px solid var(--rule);border-radius:3px;font:400 .8125rem/1.6 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Receipt",
+    "overview": "The site is a sheet of beige paper with one printed receipt on it. The product's real output is the hero. Everything else is quiet editorial print: serif headlines, sans prose, hairline rules, and no cards or shadows. The receipt is the only object with a physical edge, and the rubber stamps on it are the only marks that look handmade.\n\nDensity is low on the landing page (Persuade mode) and higher on the docs page (Read mode). The landing page moves in wide bands separated by hairlines. The docs page is a contents list beside one column of text. Both pages share one stylesheet, `site/assets/site.css`, and one token set.\n\nThe palette is locked by `docs/brief/BRAND.md`. There is no dark mode. The beige paper is the brand.",
+    "keyCharacteristics": [
+      "`--paper` is the background of every page.",
+      "One focal color, stamp red, used on very few elements per screen.",
+      "Flat surfaces. Depth comes from tone (`--paper-2` on `--paper`) and hairlines, never from shadows.",
+      "Monospace only for technical content: receipts, commands, code, and status labels.",
+      "Every receipt and number on the page is real and sourced."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Stamp red marks focus only: the main call to action, the focus ring, OPEN and FAILED states, and the gate in a diagram. Use it at most twice per screen, not counting the focus ring.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Is Not Decoration Rule",
+        "body": "Proof Green and Ochre Drop appear only on a status: a stamp, a receipt status word, or a status label. Never use them for accents, icons, or backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Pure Values Rule",
+        "body": "No pure white surfaces and no pure black text. Paper is the lightest page surface. Ink is the darkest text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks Rule",
+        "body": "Headings, the wordmark, fact titles, FAQ questions, and quotes use Newsreader at weight 400. Never bold the serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Machine Prints Mono Rule",
+        "body": "Mono is for text a machine wrote or reads: receipts, commands, code, status words, and step numbers. Names and prose stay in the sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "No shadows, gradients used as fills, glow, or glass. If a surface needs separation, use Receipt Paper or one Hairline. The only gradients in the build are mask shapes for the torn edges and the dotted leader.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use `--paper` (#F4EDE0) as the background of every page.",
+      "**Do** keep the receipt motif to the hero and the example receipt section. Keep every other section quiet.",
+      "**Do** use only real receipts on the page, and state the run in the caption.",
+      "**Do** separate sections with one 1px Hairline and `band` padding.",
+      "**Do** put every scrollable block in a focusable, labelled region.",
+      "**Do** respect `prefers-reduced-motion` for any motion you add.",
+      "**Do** self-host every font and asset. The site makes no third-party requests."
+    ],
+    "donts": [
+      "**Do not** add, remove, or change a color. The ten values in the frontmatter are locked.",
+      "**Do not** use shadows, glow, glass, or gradient fills.",
+      "**Do not** use Proof Green or Ochre Drop for anything but a status.",
+      "**Do not** use stamp red on more than two elements per screen, not counting the focus ring.",
+      "**Do not** set prose, names, or headings in mono.",
+      "**Do not** add a second animation, or make the stamp animation repeat.",
+      "**Do not** build rows of identical cards. Facts, steps, and FAQs are ruled lists.",
+      "**Do not** add a dark mode."
+    ]
+  }
+}

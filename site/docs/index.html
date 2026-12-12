@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs: itemized</title>
+<meta name="description" content="Install itemized for Claude Code, Codex, and other agents. The commands, the statuses, the configuration, and how to turn it off.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4EDE0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h20v26l-3.3-2.5L19.3 28 16 25.5 12.7 28l-3.4-2.5L6 28z' fill='%2326211C'/%3E%3Cpath d='M10 9h12M10 14h12M10 19h7' stroke='%23F4EDE0' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="wrap">
+  <nav class="masthead" aria-label="Site">
+    <a class="wordmark" href="../">itemized</a>
+    <ul>
+      <li><a href="./" aria-current="page">Docs</a></li>
+      <li><a href="https://github.com/mishrakushal/itemized">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="doc wrap">
+
+  <header class="doc-intro">
+    <h1>itemized docs</h1>
+    <p class="lede">How to install itemized, what each status means, how to configure the gate, and how to turn it off.</p>
+  </header>
+
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">On this page</h2>
+    <ol>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#statuses">Statuses</a></li>
+      <li><a href="#configuration">Configuration</a></li>
+      <li><a href="#blocked">If the gate blocks</a></li>
+      <li><a href="#off">Turn itemized off</a></li>
+      <li><a href="#limits">Known limits</a></li>
+      <li><a href="#uninstall">Uninstall</a></li>
+    </ol>
+  </nav>
+
+  <div class="doc-body">
+    <section aria-labelledby="install">
+      <h2 id="install">Install</h2>
+      <p>itemized needs Python 3.9 or later and git. It runs on macOS and Linux. Version 0.1 does not support Windows directly. On Windows, use WSL (Windows Subsystem for Linux) and install inside it.</p>
+      <p>A hook is a command that Claude Code or Codex runs at a fixed point, for example before a tool call. The agent does not decide whether it runs. itemized uses hooks to record your prompts, to guard test files, and to check the ledger when the agent stops. Without hooks, itemized runs in soft mode: the agent follows the skill, but nothing blocks it.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Install methods">
+        <table>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Install method</th><th scope="col">Hooks</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code</td><td>Plugin</td><td>Installed with the plugin</td></tr>
+            <tr><td>Claude Code</td><td><code>npx skills</code></td><td>You add them to <code>.claude/<wbr>settings.json</code></td></tr>
+            <tr><td>Codex</td><td><code>npx skills</code></td><td>You add them to <code>.codex/<wbr>hooks.json</code></td></tr>
+            <tr><td>Other agents</td><td>The skill or <code>AGENTS.md</code></td><td>None. Soft mode, plus a git pre-push check</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="claude-plugin">Claude Code: plugin</h3>
+      <pre class="code"><code>claude plugin marketplace add mishrakushal/itemized
+claude plugin install itemized@itemized</code></pre>
+      <p>This installs the skill and the hooks for all your projects. To install for one project only, add <code><span class="nw">--scope</span> project</code> to the second command. That writes <code>.claude/settings.json</code> in the project, which you can commit for your team.</p>
+      <p>To make sure that it works, start Claude Code and type <code>/itemized:itemized</code>. It shows the ledger status. In a project with no ledger, it says “No ledger”.</p>
+
+      <h3 id="claude-skills">Claude Code: npx skills</h3>
+      <pre class="code"><code>npx skills add mishrakushal/itemized -s itemized -a claude-code</code></pre>
+      <p>This copies the skill to <code>.claude/skills/itemized/</code> in the current project. The skill alone runs in soft mode. To add the hooks, put this in <code>.claude/settings.json</code> in the project:</p>
+      <pre class="code" tabindex="0" role="region" aria-label="Claude Code hooks configuration"><code>{
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/itemized/scripts/itemized_hook.py\" || true", "timeout": 10}]}
+    ],
+    "PreToolUse": [
+      {"matcher": "Edit|Write|NotebookEdit|Bash",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/itemized/scripts/itemized_hook.py\" || true", "timeout": 10}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "Edit|Write|NotebookEdit|Bash",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/itemized/scripts/itemized_hook.py\" || true", "timeout": 10}]}
+    ],
+    "PostToolUseFailure": [
+      {"matcher": "Bash",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/itemized/scripts/itemized_hook.py\" || true", "timeout": 10}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/itemized/scripts/itemized_hook.py\" || true", "timeout": 660}]}
+    ]
+  }
+}</code></pre>
+      <p>If your <code>.claude/settings.json</code> already has a <code>hooks</code> key, add these events to it. The <code>|| true</code> at the end makes sure that a missing hook file never blocks the agent. The Stop hook gets 660 seconds, because the gate can spend up to 600 seconds on proof commands.</p>
+      <p>To make sure that it works, start Claude Code and type <code>/itemized</code>. It shows the ledger status.</p>
+      <p><code>npx skills</code> is a third-party tool. It sends anonymous usage data unless you set <code>DISABLE_TELEMETRY=1</code>. itemized itself makes no network calls.</p>
+
+      <h3 id="codex">Codex</h3>
+      <pre class="code"><code>npx skills add mishrakushal/itemized -s itemized -a codex</code></pre>
+      <p>This copies the skill to <code>.agents/skills/itemized/</code> in the current project. Codex loads skills from that folder. To add the hooks, create <code>.codex/hooks.json</code> in the project:</p>
+      <pre class="code" tabindex="0" role="region" aria-label="Codex hooks configuration"><code>{
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/itemized/scripts/itemized_hook.py\" || true", "timeout": 10}]}
+    ],
+    "PreToolUse": [
+      {"matcher": "apply_patch|Bash",
+       "hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/itemized/scripts/itemized_hook.py\" || true", "timeout": 10}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "apply_patch|Bash",
+       "hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/itemized/scripts/itemized_hook.py\" || true", "timeout": 10}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/itemized/scripts/itemized_hook.py\" || true", "timeout": 660}]}
+    ]
+  }
+}</code></pre>
+      <p>Codex runs a project hook only after you trust it. Start Codex, type <code>/hooks</code>, and trust each itemized hook. If a hook definition changes, Codex asks again.</p>
+      <p>Codex differs from Claude Code in two ways:</p>
+      <ul>
+        <li>Codex hooks cannot ask you for permission. If the agent changes a protected file (an existing test or CI file), the change goes through. Codex shows a warning, and the receipt lists the file under “Protected files changed”.</li>
+        <li>The Codex support follows the <a href="https://learn.chatgpt.com/docs/hooks">Codex hooks documentation</a> and the Codex source code. It was not tested in a live Codex session yet. If something does not work, <a href="https://github.com/mishrakushal/itemized/issues">open an issue</a>.</li>
+      </ul>
+
+      <h3 id="other-agents">Other agents: soft mode and a pre-push check</h3>
+      <ol>
+        <li>Copy the skill folder into your project. <code>npx skills</code> supports many agents, for example: <code>npx skills add mishrakushal/itemized <span class="nw">-s</span> itemized <span class="nw">-a</span> cursor</code>.</li>
+        <li>If your agent reads a rules file, copy the text of <a href="https://github.com/mishrakushal/itemized/blob/main/AGENTS.md"><code>AGENTS.md</code></a> into it. If the skill folder is not in <code>.agents/skills/itemized/</code>, change the path in it.</li>
+      </ol>
+      <p>In soft mode, the agent keeps the ledger because the rules tell it to. Nothing blocks it. To add a check that does not depend on the agent, add a git pre-push hook:</p>
+      <pre class="code" tabindex="0" role="region" aria-label="Pre-push hook"><code>cat &gt; .git/hooks/pre-push &lt;&lt;'EOF'
+#!/bin/sh
+exec python3 .agents/skills/itemized/scripts/itemized.py verify --ci
+EOF
+chmod +x .git/hooks/pre-push</code></pre>
+      <p>Before each push, <code>verify <span class="nw">--ci</span></code> runs every proof command again. It exits 1 while an item is not done, and git stops the push. If there is no ledger, it exits 0. It does not change the ledger.</p>
+      <p>If <code>.git/hooks/pre-push</code> already exists, this command replaces it. In that case, add the <code>exec</code> line to your hook instead.</p>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <p>The ledger is a list of items in <code>.itemized/ledger.json</code>. An item is one requirement, with an ID (R1, R2, and so on), a short title, and a quote of your exact words. A proof is a command that shows the item works, plus the files that changed. The agent writes the ledger only through the itemized command line tool.</p>
+      <p>Three hooks keep the agent to it:</p>
+      <ol>
+        <li>The recorder saves each prompt and each changed file. A quote must match a saved prompt.</li>
+        <li>The guard runs before each edit and shell command. It asks you before the agent changes an existing test or CI file. It denies direct writes to the ledger.</li>
+        <li>The gate runs when the agent tries to stop. It runs every proof command again. While an item is open or a proof fails, it blocks the stop and names the item.</li>
+      </ol>
+      <p>At the end, the agent prints the receipt. The receipt lists each item with its status and proof, the protected files that changed, and any prompt text that no item quotes. <code>itemized pr</code> prints the same receipt as a pull request description.</p>
+    </section>
+
+    <section aria-labelledby="commands">
+      <h2 id="commands">Commands</h2>
+      <p>The agent runs these commands. You can run them too, for example to see the ledger. With the plugin, the script is in the plugin folder. With <code>npx skills</code>, it is in the skill folder, at <code>scripts/itemized.py</code>.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Commands">
+        <table>
+          <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>init <span class="nw">--title</span> "..."</code></td><td>Starts a ledger for this task.</td></tr>
+            <tr><td><code>add "title" <span class="nw">--quote</span> "..."</code></td><td>Adds an item. The quote must match a saved prompt.</td></tr>
+            <tr><td><code>prove R1 <span class="nw">--cmd</span> "..." <span class="nw">--files</span> ...</code></td><td>Records a proof command and the changed files. The status becomes <span class="st">CLAIMED</span>.</td></tr>
+            <tr><td><code>prove R1 <span class="nw">--files</span> ... <span class="nw">--note</span> "..."</code></td><td>Records files and a note with no command. The status becomes <span class="st">FILES-ONLY</span>.</td></tr>
+            <tr><td><code>drop R1 <span class="nw">--reason</span> "..."</code></td><td>Gives up an item in the open, with the reason.</td></tr>
+            <tr><td><code>status</code></td><td>Shows the ledger. Add <code><span class="nw">--json</span></code> for JSON.</td></tr>
+            <tr><td><code>verify</code></td><td>Runs every proof again. Exits 1 while an item is not done. <code><span class="nw">--ci</span></code> does not write the ledger and exits 0 if there is none.</td></tr>
+            <tr><td><code>receipt</code></td><td>Runs every proof, then prints and saves the receipt.</td></tr>
+            <tr><td><code>pr</code></td><td>Prints the receipt as a pull request description.</td></tr>
+            <tr><td><code>off</code>, <code>on</code></td><td>Turns the hooks off or on for this repository.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The command line tool rejects proofs that prove nothing: <code>true</code>, <code>:</code>, <code>exit 0</code>, <code>echo ...</code>, and <code>printf ...</code>. A proof command must be repeatable and must not change files, because the gate runs it again.</p>
+    </section>
+
+    <section aria-labelledby="statuses">
+      <h2 id="statuses">Statuses</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Statuses">
+        <table>
+          <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><span class="st st--accent">OPEN</span></td><td>No proof yet.</td></tr>
+            <tr><td><span class="st">CLAIMED</span></td><td>A proof is recorded, and the gate did not run it yet.</td></tr>
+            <tr><td><span class="st st--verified">VERIFIED</span></td><td>The gate ran the command, and it exited 0. Only the gate sets this status.</td></tr>
+            <tr><td><span class="st st--accent">FAILED</span></td><td>The gate ran the command, and it did not exit 0.</td></tr>
+            <tr><td><span class="st">FILES-ONLY</span></td><td>Files and a note, with no command to run.</td></tr>
+            <tr><td><span class="st st--dropped">DROPPED</span></td><td>Given up in the open, with a reason.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="configuration">
+      <h2 id="configuration">Configuration</h2>
+      <p>Put an optional <code>.itemized.json</code> file in the repository root. These are the default values:</p>
+      <pre class="code" tabindex="0" role="region" aria-label="Default configuration"><code>{
+  "mode": "gate",
+  "require_ledger_on_edit": true,
+  "protected": ["tests/**", "test/**", "**/*_test.*", "**/*.test.*", "**/*.spec.*",
+                "**/test_*.py", ".github/workflows/**", ".gitlab-ci.yml", ".circleci/**"],
+  "verify_commands": [],
+  "timeout_seconds": 120,
+  "budget_seconds": 600
+}</code></pre>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Configuration keys">
+        <table>
+          <thead><tr><th scope="col">Key</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>mode</code></td><td><code>gate</code> (default): the guard asks, and the gate blocks. <code>soft</code>: the skill only, nothing blocks. <code>strict</code>: like <code>gate</code>, and each proof command must start with one of the <code>verify_commands</code>.</td></tr>
+            <tr><td><code>require_<wbr>ledger_<wbr>on_<wbr>edit</code></td><td>If files changed and there is no ledger, the gate blocks the stop once and asks for one.</td></tr>
+            <tr><td><code>protected</code></td><td>Glob patterns for test and CI files. The guard asks you before the agent changes a file that matches and that existed when the ledger started. New test files stay writable.</td></tr>
+            <tr><td><code>verify_<wbr>commands</code></td><td>Allowed proof command prefixes for strict mode, for example <code>"python3 <span class="nw">-m</span> pytest"</code>.</td></tr>
+            <tr><td><code>timeout_<wbr>seconds</code></td><td>Time limit for each proof command.</td></tr>
+            <tr><td><code>budget_<wbr>seconds</code></td><td>Time limit for all proof commands in one gate run. Items past the budget are <span class="st st--accent">FAILED</span> with “not run: budget”.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Three files are always protected, whatever the configuration says: <code>.itemized.json</code>, <code>.claude/settings.json</code>, and <code>.claude/settings.local.json</code>. Each one can turn the hooks off.</p>
+    </section>
+
+    <section aria-labelledby="blocked">
+      <h2 id="blocked">If the gate blocks</h2>
+      <p>If the gate blocks a stop, read the reason. It names each item that is not done, and it shows the last 20 lines of each failing command. The agent then fixes the item and proves it again, or drops it with a reason.</p>
+      <p>After 3 blocks in a row, the gate lets the agent stop, and the receipt says <code>UNVERIFIED</code>. Claude Code also has its own limit on how often a Stop hook can send the agent back.</p>
+      <p>If a hook hits an internal error, it prints a one-line warning and lets the session continue. The details go to <code>.itemized/errors.log</code>, and the receipt says that the gate had an error.</p>
+    </section>
+
+    <section aria-labelledby="off">
+      <h2 id="off">Turn itemized off</h2>
+      <ul>
+        <li>Claude Code plugin: type <code>/itemized:itemized off</code>. Type <code>/itemized:itemized on</code> to turn it on again.</li>
+        <li>Claude Code with <code>npx skills</code>: type <code>/itemized off</code> and <code>/itemized on</code>.</li>
+        <li>Any agent: set the environment variable <code>ITEMIZED_OFF=1</code> before you start the agent.</li>
+        <li>Any project: set <code>"mode": "soft"</code> in <code>.itemized.json</code>.</li>
+      </ul>
+      <p>When itemized is off, nothing blocks and nothing asks. The hooks still record your prompts. If the agent tries to run <code>itemized off</code> itself, the guard asks you first.</p>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">Known limits</h2>
+      <ul>
+        <li>The guard reads shell commands with simple rules: redirects, <code>tee</code>, <code>sed <span class="nw">-i</span></code>, <code>rm</code>, <code>mv</code>, <code>cp</code>, and <code>git checkout</code> or <code>git restore</code>. A write through a script, such as <code>python3 <span class="nw">-c</span></code>, can get past it. The gate still lists every protected file that changed.</li>
+        <li>The guard also stops some harmless commands that touch <code>.itemized/</code>, for example a copy out of that folder. Use the command line tool to read the ledger.</li>
+        <li>The recorder finds files that a shell command changed through <code>git status</code>. It misses changes outside git.</li>
+        <li>The ledger lives in <code>.itemized/</code>, and itemized tells git to ignore that folder. A CI job sees no ledger, so <code>verify <span class="nw">--ci</span></code> passes there, unless you commit the ledger.</li>
+        <li>In Claude Code, the recorder can save a background-task notice as if it were a prompt. The receipt then lists it as prompt text with no item.</li>
+        <li>In <code>claude <span class="nw">-p</span></code> runs, the guard's question becomes a denial, because nobody is there to answer it.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="uninstall">
+      <h2 id="uninstall">Uninstall</h2>
+      <p>Claude Code plugin:</p>
+      <pre class="code"><code>claude plugin uninstall itemized@itemized
+claude plugin marketplace remove itemized</code></pre>
+      <p>If you installed with <code><span class="nw">--scope</span> project</code>, add <code><span class="nw">--scope</span> project</code> to the first command.</p>
+      <p><code>npx skills</code>:</p>
+      <pre class="code"><code>npx skills remove itemized -y</code></pre>
+      <p>Do not add <code><span class="nw">-a</span></code> to this command. With <code><span class="nw">-a</span> codex</code>, version 1.10.1 reported success but left the files in place.</p>
+      <p>Then remove the itemized hooks from <code>.claude/settings.json</code> or <code>.codex/hooks.json</code>. If you added a pre-push hook, remove it too.</p>
+      <p>Each project also has a <code>.itemized/</code> folder with the ledger, the receipts, and the recorded prompts. Delete it with <code>rm <span class="nw">-rf</span> .itemized</code>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/mishrakushal/itemized">itemized on GitHub</a></li>
+      <li><a href="../">Home</a></li>
+      <li><a href="https://github.com/mishrakushal/itemized/blob/main/LICENSE">MIT license</a></li>
+      <li>Built with <a href="https://impeccable.style/">Impeccable</a> and Diagram Design</li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

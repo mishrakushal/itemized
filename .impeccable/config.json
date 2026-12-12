@@ -1,0 +1,27 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/index.html",
+          "site/docs/index.html"
+        ],
+        "createdAt": "2026-12-07T15:24:15.546Z",
+        "reason": "project brief decision: docs/brief/BRAND.md locks --paper #F4EDE0 as the page background, and CLAUDE.md says the background is --paper on every page"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-12T09:21:55.264Z",
+        "reason": "Agent: measured in Chrome at 375 and 1440 px on 2026-12-12. Bands have 72-120 px padding-top under a 1px section rule, and the receipt has 24 px or more inset on every side. The browser overlay did not reproduce the finding."
+      }
+    ]
+  }
+}
