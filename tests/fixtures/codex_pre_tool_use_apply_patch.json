@@ -1,0 +1,14 @@
+{
+  "session_id": "019b0c3e-0000-7000-8000-000000000001",
+  "turn_id": "019b0c3e-0000-7000-8000-000000000002",
+  "transcript_path": null,
+  "cwd": "/tmp/itemized-fixture/proj",
+  "model": "example-model",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "apply_patch",
+  "tool_use_id": "call_patch1",
+  "tool_input": {
+    "command": "*** Begin Patch\n*** Update File: calc.py\n@@\n-def add(a, b):\n+def add(a, b):  # sum\n*** Add File: notes.md\n+hello\n*** End Patch\n"
+  }
+}

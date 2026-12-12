@@ -1,6 +1,6 @@
 # Hook payload fixtures
 
-These files are real hook payloads from Claude Code. The tests feed them to `hooks/itemized_hook.py` on stdin.
+The files without a `codex_` prefix are real hook payloads from Claude Code. The tests feed them to `skills/itemized/scripts/itemized_hook.py` on stdin.
 
 - Claude Code version: 2.1.334
 - Recorded on: 2026-12-07
@@ -29,3 +29,14 @@ The tests replace `/tmp/itemized-fixture/proj` with the path of a temporary repo
 | `stop_hook_active.json` | Stop | `stop_hook_active: true` |
 
 If Claude Code changes a field, record the payloads again with the same steps.
+
+## Codex fixtures (built, not recorded)
+
+The `codex_*.json` files were written by hand, because no logged-in Codex CLI was available. They follow the Codex hooks docs (https://learn.chatgpt.com/docs/hooks, read 2026-12-07) and the payload code in openai/codex (`apply_patch.rs`, `context.rs`, `hook_names.rs`). The `model`, `session_id`, `turn_id` and `tool_response` values are placeholders.
+
+| File | Event | Tool |
+|---|---|---|
+| `codex_pre_tool_use_apply_patch.json`, `codex_post_tool_use_apply_patch.json` | PreToolUse, PostToolUse | apply_patch (patch text in `command`) |
+| `codex_pre_tool_use_bash.json` | PreToolUse | Bash (`command`) |
+
+If a logged-in Codex CLI is available, record real payloads with the steps above and replace these files.
