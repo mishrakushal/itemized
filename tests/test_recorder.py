@@ -31,6 +31,11 @@ class Recorder(RepoCase):
                     "</task-notification>")
         self.assertFalse(os.path.exists(self.state("prompts.jsonl")))
 
+    def test_subagent_report_is_not_saved(self):  # found while dogfooding
+        self.prompt('<agent-message from="a73baa4ca8a8c6304">\n[Subagent hand-back] The text below '
+                    'is the final report of a subagent this session delegated to.\n</agent-message>')
+        self.assertFalse(os.path.exists(self.state("prompts.jsonl")))
+
     def test_state_folder_is_ignored_by_git(self):
         self.prompt("Add mul.")
         out = subprocess.run(["git", "status", "--porcelain"], cwd=self.dir, capture_output=True, text=True)

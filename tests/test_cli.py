@@ -198,8 +198,7 @@ class FileLimits(unittest.TestCase):
         self.assertLess(self.lines("skills/itemized/SKILL.md"), 150)
 
     def test_agents_under_40_lines(self):  # AC 13
-        if os.path.exists(os.path.join(ROOT, "AGENTS.md")):
-            self.assertLess(self.lines("AGENTS.md"), 40)
+        self.assertLess(self.lines("AGENTS.md"), 40)
 
 
 if __name__ == "__main__":

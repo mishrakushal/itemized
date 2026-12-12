@@ -12,7 +12,7 @@ import sys
 import traceback
 
 HERE = os.path.dirname(os.path.realpath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "skills", "itemized", "scripts"))
+sys.path.insert(0, HERE)  # itemized.py sits next to this file, in every install method
 
 
 def log_error(payload):
