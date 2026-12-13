@@ -194,17 +194,23 @@ figcaption { margin-top: 1rem; font-size: 0.875rem; line-height: 1.55; color: va
   .facts > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
 
-/* Diagrams. The SVGs are inline, so they use the site fonts. */
+/* Diagrams. The SVGs are inline, so they use the site fonts.
+   Each diagram has two drawings. The narrow drawing has larger type and is the default.
+   Both scale with the figure, so no screen size scrolls sideways. */
 
-.diagram { margin-top: 3rem; }
-.diagram-scroll { overflow-x: auto; scrollbar-color: var(--muted) var(--paper-2); }
-/* Shown at 1.5 times the viewBox width, so the 8px labels render at 12px. Narrow screens scroll sideways. */
-.diagram svg { display: block; height: auto; }
-.diagram--d1 svg { width: 56.25rem; }
-.diagram--d2 svg { width: 61.5rem; }
-.diagram .hint { display: none; }
-@media (max-width: 66rem) {
-  .diagram .hint { display: block; }
+.diagram { margin-top: 3rem; container-type: inline-size; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram-wide { display: none; }
+/* At most 1.25 times the viewBox width. */
+.diagram--d1 .diagram-narrow svg { max-width: 25rem; }
+.diagram--d2 .diagram-narrow svg { max-width: 28.5rem; }
+/* At most 1.5 times the viewBox width, so the 8px labels render at 12px. */
+.diagram--d1 .diagram-wide svg { max-width: 56.25rem; }
+.diagram--d2 .diagram-wide svg { max-width: 61.5rem; }
+/* From 57rem, the wide d2 (viewBox 656 wide) draws its 8px labels at 11px or more. */
+@container (min-width: 57rem) {
+  .diagram-narrow { display: none; }
+  .diagram-wide { display: block; }
 }
 
 .steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; margin-top: 3rem; padding: 0; list-style: none; counter-reset: step; }
@@ -311,6 +317,6 @@ td code, th code { overflow-wrap: normal; }
 }
 
 @media print {
-  .copy, .hint { display: none; }
+  .copy { display: none; }
   .receipt { -webkit-mask: none; mask: none; }
 }
