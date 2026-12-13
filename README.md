@@ -70,6 +70,46 @@ Set the mode in `.itemized.json` in the repository root. The file is optional.
 
 To turn itemized off, type `/itemized:itemized off` (plugin) or `/itemized off` (skill), or set `ITEMIZED_OFF=1`.
 
+## Use cases
+
+itemized 0.1 handles these situations. Each one also says where itemized stops.
+
+### A ticket with many small asks
+
+A ticket asks for a flag, a warning message, a log line, and a README update. The agent adds one item for each request, with your words as the quote. Each item needs its own proof, so a passing test for the flag does not cover the README. If a sentence in your prompt has no item, the receipt lists it under "Prompt text with no item".
+
+Limit: the agent writes the items. The check matches text and does not read meaning. If item quotes match half of a sentence or more, the sentence counts as covered. The gate does not block on prompt text with no item. It only lists it.
+
+### A refactor that must leave the tests alone
+
+You ask for a refactor, and the existing tests must pass unchanged. The guard protects each test or CI file that was in the repository at the start of the ledger. Before the agent changes one, the guard asks you. New test files stay writable, so the agent can still add tests. The receipt lists every protected file that changed, so a reviewer can read those changes first. The `protected` patterns in `.itemized.json` set which files count.
+
+Limit: the guard reads shell commands with simple rules. A write through a script, such as `python3 -c`, can get past it, but the receipt still lists the file. Codex hooks cannot ask, so in Codex the change goes through with a warning. In `claude -p` runs, the question becomes a denial.
+
+### A receipt for the reviewer
+
+Before you open a pull request, type `/itemized:itemized pr` (plugin) or `/itemized pr` (skill). The agent prints the receipt as a pull request description: a heading and the receipt in a text block. The reviewer sees each item with its proof command and exit code, each dropped item with its reason, and the protected files that changed. The reviewer can copy any proof command and run it again.
+
+Limit: `itemized pr` prints the ledger as it is and does not run the proofs again. Use it after the gate allows the stop, or after `itemized receipt`. The ledger stays in `.itemized/` on your machine, so the reviewer gets the text, not the gate.
+
+### Codex or Cursor, with a pre-push check
+
+In Codex, the itemized hooks run from `.codex/hooks.json` after you trust them. In Cursor and other agents, itemized runs in soft mode: the agent follows the rules, and nothing blocks it. In both cases, a git pre-push hook can run `itemized.py verify --ci`. It runs every proof command again, and git stops the push while an item is not done. [docs/install.md](docs/install.md) shows the hook.
+
+Limit: the Codex hooks follow the Codex documentation, but this repository did not test them in a live Codex session. This repository also has no record of a live Cursor test. If the agent never started a ledger, the pre-push check finds none and lets the push through. A CI job sees no ledger either, because git ignores `.itemized/`.
+
+### Follow-up prompts
+
+You send a second message, for example "Also add a --verbose flag." The recorder saves it, and the receipt checks it together with the first prompt. If the agent adds an item for it, that item needs a proof like the others. If the agent does not, the receipt lists the sentence under "Prompt text with no item". If the new message starts a new task, the agent must prove or drop each open item before it can start a new ledger.
+
+Limit: the same text match applies. The receipt also lists text that asks for nothing, such as "Then you are done." in the example receipt above. In Claude Code, the recorder can save a background-task notice like a prompt, and the receipt then lists it.
+
+### A question only you can answer
+
+The agent reaches a choice that only you can make, for example which file is the source of a generated README. It drops the item, with the question as the reason. A dropped item does not block the stop, so the agent can end its turn and ask you. The receipt shows the item as `DROPPED`, with the question. When the gate blocks a stop, its message tells the agent about this option.
+
+Limit: the gate cannot tell a real question from an excuse. A drop always needs a reason, and the receipt shows it, so you judge it.
+
 ## FAQ
 
 How is this different from TDD Guard?

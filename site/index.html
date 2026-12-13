@@ -52,17 +52,17 @@
 
     <figure class="hero-receipt">
       <div class="receipt">
-        <p class="r-head"><span>ITEMIZED RECEIPT</span><span><time datetime="2026-12-12T21:13Z">2026-12-12 21:13</time> UTC</span></p>
+        <p class="r-head"><span class="s-head">ITEMIZED RECEIPT</span><span><time datetime="2026-12-12T21:13Z">2026-12-12 21:13</time> UTC</span></p>
         <p>Task: slugify function and tests</p>
         <hr class="r-rule">
         <ol class="r-items">
           <li>
             <p class="r-line"><span class="r-id">R1</span><span class="r-title">slugify in slug.py</span><span class="r-lead"></span><span class="stamp stamp--verified">Verified</span></p>
-            <p class="r-detail">slug.py, test_slug.py<br>$ python3 -m unittest test_slug<br>exit 0 (run by the gate)</p>
+            <p class="r-detail">slug.py, test_slug.py<br>$ <span class="r-cmd">python3 -m unittest test_slug</span><br><span class="s-pass">exit 0</span> (run by the gate)</p>
           </li>
           <li>
             <p class="r-line"><span class="r-id">R2</span><span class="r-title">unittest in test_slug.py</span><span class="r-lead"></span><span class="stamp stamp--verified">Verified</span></p>
-            <p class="r-detail">test_slug.py<br>$ python3 -m unittest test_slug<br>exit 0 (run by the gate)</p>
+            <p class="r-detail">test_slug.py<br>$ <span class="r-cmd">python3 -m unittest test_slug</span><br><span class="s-pass">exit 0</span> (run by the gate)</p>
           </li>
           <li>
             <p class="r-line"><span class="r-id">R3</span><span class="r-title">publish package to PyPI</span><span class="r-lead"></span><span class="stamp stamp--dropped">Dropped</span></p>
@@ -70,7 +70,7 @@
           </li>
         </ol>
         <hr class="r-rule">
-        <p class="r-totals"><span>3 items</span><span>2 verified</span><span>0 files-only</span><span>1 dropped</span><span>0 open</span></p>
+        <p class="r-totals"><span>3 items</span><span class="s-verified">2 verified</span><span class="dim">0 files-only</span><span class="s-dropped">1 dropped</span><span class="dim">0 open</span></p>
         <p class="r-foot">Protected files changed: none<br>Prompt text with no item: none</p>
       </div>
       <figcaption>A real receipt from one <code>claude <span class="nw">-p</span></code> run on <span class="nw">2026-12-12</span>, with Claude Code 2.1.334 and <code><span class="nw">claude-haiku-5-5</span></code>. The prompt also asked for a PyPI upload. The agent had no package name, so it dropped R3 and said why.</figcaption>
@@ -304,77 +304,77 @@
       <p class="intro">itemized was built with itemized. This is the receipt that the gate printed at the end of Phase 1 of this repository, on 2026-12-07. It is shown whole, with its warnings.</p>
       <div class="example">
         <div class="receipt">
-<pre tabindex="0" role="region" aria-label="Phase 1 receipt">ITEMIZED RECEIPT                     2026-12-07 15:24 UTC
+<pre tabindex="0" role="region" aria-label="Phase 1 receipt"><span class="s-head">ITEMIZED RECEIPT</span>                     2026-12-07 15:24 UTC
 Task: Phase 1: the core
----------------------------------------------------------
+<span class="dim">---------------------------------------------------------</span>
 R1  Build the CLI and the ledger                 <span class="s-verified">VERIFIED</span>
-    skills/itemized/scripts/itemized.py, tests/test_cli.py
-    $ python3 -m unittest discover -s tests -p test_cli.py
-    exit 0 (run by the gate)
-    warning: quote not checked: no saved prompts
-    warning: not in the changed-file record: tests/test_cli.py
+    <span class="dim">skills/itemized/scripts/itemized.py, tests/test_cli.py</span>
+    <span class="dim">$</span> python3 -m unittest discover -s tests -p test_cli.py
+    <span class="s-pass">exit 0</span> <span class="dim">(run by the gate)</span>
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
+    <span class="s-warn">warning:</span> <span class="dim">not in the changed-file record: tests/test_cli.py</span>
 R2  Recorder hook                                <span class="s-verified">VERIFIED</span>
-    hooks/itemized_hook.py, hooks/hooks.json, tests/test_recorder.py,
-      tests/test_recorder_bash.py
-    $ python3 -m unittest discover -s tests -p 'test_recorder*.py'
-    exit 0 (run by the gate)
-    warning: quote not checked: no saved prompts
-    warning: not in the changed-file record: hooks/itemized_hook.py
-    warning: not in the changed-file record: tests/test_recorder.py
+    <span class="dim">hooks/itemized_hook.py, hooks/hooks.json, tests/test_recorder.py,</span>
+<span class="dim">      tests/test_recorder_bash.py</span>
+    <span class="dim">$</span> python3 -m unittest discover -s tests -p 'test_recorder*.py'
+    <span class="s-pass">exit 0</span> <span class="dim">(run by the gate)</span>
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
+    <span class="s-warn">warning:</span> <span class="dim">not in the changed-file record: hooks/itemized_hook.py</span>
+    <span class="s-warn">warning:</span> <span class="dim">not in the changed-file record: tests/test_recorder.py</span>
 R3  Guard hook                                   <span class="s-verified">VERIFIED</span>
-    skills/itemized/scripts/itemized.py, tests/test_guard.py
-    $ python3 -m unittest discover -s tests -p test_guard.py
-    exit 0 (run by the gate)
-    warning: quote not checked: no saved prompts
-    warning: not in the changed-file record: tests/test_guard.py
+    <span class="dim">skills/itemized/scripts/itemized.py, tests/test_guard.py</span>
+    <span class="dim">$</span> python3 -m unittest discover -s tests -p test_guard.py
+    <span class="s-pass">exit 0</span> <span class="dim">(run by the gate)</span>
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
+    <span class="s-warn">warning:</span> <span class="dim">not in the changed-file record: tests/test_guard.py</span>
 R4  Gate hook                                    <span class="s-verified">VERIFIED</span>
-    skills/itemized/scripts/itemized.py, tests/test_gate.py
-    $ python3 -m unittest discover -s tests -p test_gate.py
-    exit 0 (run by the gate)
-    warning: quote not checked: no saved prompts
-    warning: not in the changed-file record: tests/test_gate.py
+    <span class="dim">skills/itemized/scripts/itemized.py, tests/test_gate.py</span>
+    <span class="dim">$</span> python3 -m unittest discover -s tests -p test_gate.py
+    <span class="s-pass">exit 0</span> <span class="dim">(run by the gate)</span>
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
+    <span class="s-warn">warning:</span> <span class="dim">not in the changed-file record: tests/test_gate.py</span>
 R5  The skill, SKILL.md                          <span class="s-verified">VERIFIED</span>
-    skills/itemized/SKILL.md
-    $ python3 -m unittest discover -s tests -p test_cli.py -k FileLimits
-    exit 0 (run by the gate)
-    warning: quote not checked: no saved prompts
-    warning: not in the changed-file record: skills/itemized/SKILL.md
+    <span class="dim">skills/itemized/SKILL.md</span>
+    <span class="dim">$</span> python3 -m unittest discover -s tests -p test_cli.py -k FileLimits
+    <span class="s-pass">exit 0</span> <span class="dim">(run by the gate)</span>
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
+    <span class="s-warn">warning:</span> <span class="dim">not in the changed-file record: skills/itemized/SKILL.md</span>
 R6  Record real payload fixtures               <span class="s-files">FILES-ONLY</span>
-    tests/fixtures/README.md, tests/fixtures/post_tool_use_failure_bash.json
-    note: 12 payloads recorded from Claude Code 2.1.334 with claude -p; doc
+    <span class="dim">tests/fixtures/README.md, tests/fixtures/post_tool_use_failure_bash.json</span>
+    <span class="dim">note:</span> 12 payloads recorded from Claude Code 2.1.334 with claude -p; doc
       page and steps in tests/fixtures/README.md
-    warning: quote not checked: no saved prompts
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
 R7  Gate tests before the gate code            <span class="s-files">FILES-ONLY</span>
-    tests/test_gate.py
-    note: test_gate.py was written first; its 21 tests failed before
+    <span class="dim">tests/test_gate.py</span>
+    <span class="dim">note:</span> test_gate.py was written first; its 21 tests failed before
       itemized.py existed (session log, not re-checkable)
-    warning: quote not checked: no saved prompts
-    warning: not in the changed-file record: tests/test_gate.py
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
+    <span class="s-warn">warning:</span> <span class="dim">not in the changed-file record: tests/test_gate.py</span>
 R8  GitHub Actions test workflow               <span class="s-files">FILES-ONLY</span>
-    .github/workflows/test.yml
-    note: CI run
+    <span class="dim">.github/workflows/test.yml</span>
+    <span class="dim">note:</span> CI run
       https://github.com/mishrakushal/itemized/actions/runs/47850907839
       green: ubuntu-24.04 and macos-latest x Python 3.9 and 3.13, commit
       bb425e9
-    warning: quote not checked: no saved prompts
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
 R9  Use itemized on its own development          <span class="s-verified">VERIFIED</span>
-    $ python3 -c "import json; h =
+    <span class="dim">$</span> python3 -c "import json; h =
       json.load(open('.claude/settings.local.json'))['hooks']; assert
       {'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'Stop'} &lt;= set(h)"
-    exit 0 (run by the gate)
-    note: hooks run from .claude/settings.local.json (not committed)
-    warning: quote not checked: no saved prompts
+    <span class="s-pass">exit 0</span> <span class="dim">(run by the gate)</span>
+    <span class="dim">note:</span> hooks run from .claude/settings.local.json (not committed)
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
 R10 Demo: gate blocks a fake done, allows a... <span class="s-files">FILES-ONLY</span>
-    docs/demo.md
-    note: staged claude -p run; the gate blocked once (R1 FAILED, R2 OPEN),
+    <span class="dim">docs/demo.md</span>
+    <span class="dim">note:</span> staged claude -p run; the gate blocked once (R1 FAILED, R2 OPEN),
       then allowed with the receipt
-    warning: quote not checked: no saved prompts
----------------------------------------------------------
-10 items   6 verified   4 files-only   0 dropped   0 open
-Protected files changed: .claude/settings.local.json,
+    <span class="s-warn">warning:</span> <span class="dim">quote not checked: no saved prompts</span>
+<span class="dim">---------------------------------------------------------</span>
+10 items   <span class="s-verified">6 verified</span>   4 files-only   <span class="dim">0 dropped</span>   <span class="dim">0 open</span>
+<span class="s-flag">Protected files changed:</span> .claude/settings.local.json,
   .github/workflows/test.yml, tests/fixtures/README.md, tests/test_guard.py,
   tests/test_recorder.py
-Prompt text with no item:
+<span class="s-flag">Prompt text with no item:</span>
     "&lt;summary&gt;Background command "Watch the CI run until it finishes"
       completed (exit code 0)&lt;/summary&gt;"</pre>
         </div>
@@ -385,6 +385,63 @@ Prompt text with no item:
           <li>The last line shows a bug in the recorder. It saved a Claude Code background-task notice as if it were a prompt, and the gate listed it as prompt text with no item.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="use-cases" aria-labelledby="cases">
+    <div class="wrap">
+      <h2 id="cases">Use cases</h2>
+      <p class="intro">itemized 0.1 handles these situations. Each one also says where itemized stops.</p>
+      <dl class="facts cases">
+        <div>
+          <dt>A ticket with many small asks</dt>
+          <dd>
+            <p class="mech"><span class="cmd-label">Command:</span> <code>itemized add</code></p>
+            <p>A ticket asks for a flag, a warning message, a log line, and a README update. The agent adds one item for each, with your words as the quote, and each item needs its own proof. A sentence of your prompt with no item goes on the receipt under “Prompt text with no item”.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> the agent writes the items, and the check matches text, not meaning. The gate lists prompt text with no item, but it does not block on it.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>A refactor that must leave the tests alone</dt>
+          <dd>
+            <p class="mech"><span class="cmd-label">On the receipt:</span> <code>Protected files changed</code></p>
+            <p>The guard protects each test and CI file that existed when the ledger started. Before the agent changes one, the guard asks you, and new test files stay writable. The receipt lists every protected file that changed, so a reviewer can read those changes first.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> a write through a script, such as <code><span class="nw">python3 -c</span></code>, can get past the guard, but the receipt still lists the file. In Codex the change goes through with a warning, and in <code><span class="nw">claude -p</span></code> runs the question becomes a denial.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>A receipt for the reviewer</dt>
+          <dd>
+            <p class="mech"><span class="cmd-label">Command:</span> <code>/itemized pr</code></p>
+            <p>Before you open a pull request, type <code>/itemized:itemized pr</code> with the plugin, or <code>/itemized pr</code> with the skill. The agent prints the receipt as a pull request description. The reviewer can copy any proof command and run it again.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> <code>itemized pr</code> does not run the proofs again, so use it after the gate allows the stop. The ledger stays in <code>.itemized/</code> on your machine, so the reviewer gets the text, not the gate.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Codex or Cursor, with a pre-push check</dt>
+          <dd>
+            <p class="mech"><span class="cmd-label">Command:</span> <code>itemized verify --ci</code></p>
+            <p>Codex runs the itemized hooks from <code>.codex/hooks.json</code> after you trust them. Other agents, such as Cursor, use soft mode: the agent follows the rules, and nothing blocks it. For both, the <a href="docs/#install">docs</a> show a git <span class="nw">pre-push</span> hook that runs every proof again and stops the push while an item is not done.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> this repository has no record of a live test in Codex or Cursor. With no ledger, the <span class="nw">pre-push</span> check lets the push through, and CI never has one, because git ignores <code>.itemized/</code>.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Follow-up prompts</dt>
+          <dd>
+            <p class="mech"><span class="cmd-label">On the receipt:</span> <code>Prompt text with no item</code></p>
+            <p>You send a second message, for example “Also add a <span class="nw">--verbose</span> flag.” A hook saves it. The agent adds an item with a proof, or the receipt lists the sentence under “Prompt text with no item”.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> the same text match applies, so the receipt also lists text that asks for nothing. The <a href="#example">example receipt</a> shows one: a Claude Code background-task notice.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>A question only you can answer</dt>
+          <dd>
+            <p class="mech"><span class="cmd-label">Command:</span> <code>itemized drop</code></p>
+            <p>The agent reaches a choice that only you can make, for example which file is the source of a generated README. It drops the item, with the question as the reason. A dropped item does not block the stop, so the agent can end its turn and ask you.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> every drop needs a reason, and the receipt shows it. The gate cannot tell a real question from an excuse, so you judge it.</p>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 

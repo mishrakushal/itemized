@@ -153,6 +153,16 @@ code, pre { font-family: var(--mono); }
   to { opacity: 1; transform: scale(1) rotate(var(--tilt)); }
 }
 
+/* Receipt ink, like a two-color receipt printer. Ink: the claim and its proof. Faded ink: context.
+   Status colors: status words and exit 0 only. Stamp red: the receipt name, an open item, and the
+   lines a reviewer reads first. Zero counts and empty lines stay faded, so color means "look here". */
+.receipt .dim { color: var(--muted); }
+.receipt .r-cmd { color: var(--ink); }
+.receipt .s-head, .receipt .s-flag { color: var(--accent); }
+.receipt .s-verified, .receipt .s-pass { color: var(--verified); }
+.receipt .s-dropped, .receipt .s-warn { color: var(--dropped); }
+.receipt .s-head, .receipt .s-flag, .receipt .s-verified, .receipt .s-dropped, .receipt .s-warn, .receipt .s-files { font-weight: 600; }
+
 figcaption { margin-top: 1rem; font-size: 0.875rem; line-height: 1.55; color: var(--muted); }
 .hero-receipt figcaption { max-width: 27rem; }
 
@@ -173,6 +183,11 @@ figcaption { margin-top: 1rem; font-size: 0.875rem; line-height: 1.55; color: va
 .facts dt { font: 400 clamp(1.5rem, 1.25rem + 1vw, 2rem)/1.15 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
 .facts dd { max-width: 60ch; font-variant-numeric: tabular-nums; }
 .facts .src { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+/* Use cases reuse the facts list. Each one names the command or receipt field that shows it,
+   with a faded label that says which. The limit stays at body size and in ink: a limit is not small print. */
+.cases .mech { margin-bottom: 0.625rem; line-height: 1.4; }
+.cases .mech .cmd-label { color: var(--muted); }
+.cases .limit { margin-top: 0.75rem; }
 @media (min-width: 52rem) {
   .facts > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
@@ -208,8 +223,6 @@ figcaption { margin-top: 1rem; font-size: 0.875rem; line-height: 1.55; color: va
 .example { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 .example .receipt { padding-inline: 0; }
 .example pre { padding-inline: 1.5rem; overflow-x: auto; font: inherit; scrollbar-color: var(--muted) var(--paper-2); }
-.example .s-verified { color: var(--verified); font-weight: 600; }
-.example .s-files { font-weight: 600; }
 .notes { display: grid; gap: 1.25rem; padding: 0; list-style: none; }
 .notes li { max-width: 60ch; }
 @media (min-width: 70rem) {
