@@ -396,49 +396,49 @@ R10 Demo: gate blocks a fake done, allows a... <span class="s-files">FILES-ONLY<
         <div>
           <dt>A ticket with many small asks</dt>
           <dd>
-            <p class="mech"><code>itemized add</code></p>
-            <p>A ticket asks for a flag, a warning message, a log line, and a README update. The agent adds one item for each request, with your words as the quote. Each item needs its own proof, so a passing test for the flag does not cover the README. If a sentence in your prompt has no item, the receipt lists it under “Prompt text with no item”.</p>
-            <p class="limit">Limit: the agent writes the items. The check matches text and does not read meaning. If item quotes match half of a sentence or more, the sentence counts as covered. The gate does not block on prompt text with no item. It only lists it.</p>
+            <p class="mech"><span class="cmd-label">Command:</span> <code>itemized add</code></p>
+            <p>A ticket asks for a flag, a warning message, a log line, and a README update. The agent adds one item for each, with your words as the quote, and each item needs its own proof. A sentence of your prompt with no item goes on the receipt under “Prompt text with no item”.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> the agent writes the items, and the check matches text, not meaning. The gate lists prompt text with no item, but it does not block on it.</p>
           </dd>
         </div>
         <div>
           <dt>A refactor that must leave the tests alone</dt>
           <dd>
-            <p class="mech"><code>Protected files changed</code></p>
-            <p>You ask for a refactor, and the existing tests must pass unchanged. The guard protects each test or CI file that was in the repository at the start of the ledger. Before the agent changes one, the guard asks you. New test files stay writable, so the agent can still add tests. The receipt lists every protected file that changed, so a reviewer can read those changes first.</p>
-            <p class="limit">Limit: the guard reads shell commands with simple rules. A write through a script, such as <code><span class="nw">python3 -c</span></code>, can get past it, but the receipt still lists the file. Codex hooks cannot ask, so in Codex the change goes through with a warning. In <code><span class="nw">claude -p</span></code> runs, the question becomes a denial.</p>
+            <p class="mech"><span class="cmd-label">On the receipt:</span> <code>Protected files changed</code></p>
+            <p>The guard protects each test and CI file that existed when the ledger started. Before the agent changes one, the guard asks you, and new test files stay writable. The receipt lists every protected file that changed, so a reviewer can read those changes first.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> a write through a script, such as <code><span class="nw">python3 -c</span></code>, can get past the guard, but the receipt still lists the file. In Codex the change goes through with a warning, and in <code><span class="nw">claude -p</span></code> runs the question becomes a denial.</p>
           </dd>
         </div>
         <div>
           <dt>A receipt for the reviewer</dt>
           <dd>
-            <p class="mech"><code>/itemized pr</code></p>
-            <p>Before you open a pull request, type <code>/itemized:itemized pr</code> with the plugin, or <code>/itemized pr</code> with the skill. The agent prints the receipt as a pull request description: a heading and the receipt in a text block. The reviewer sees each item with its proof command and exit code, each dropped item with its reason, and the protected files that changed. The reviewer can copy any proof command and run it again.</p>
-            <p class="limit">Limit: <code>itemized pr</code> prints the ledger as it is and does not run the proofs again. Use it after the gate allows the stop. The ledger stays in <code>.itemized/</code> on your machine, so the reviewer gets the text, not the gate.</p>
+            <p class="mech"><span class="cmd-label">Command:</span> <code>/itemized pr</code></p>
+            <p>Before you open a pull request, type <code>/itemized:itemized pr</code> with the plugin, or <code>/itemized pr</code> with the skill. The agent prints the receipt as a pull request description. The reviewer can copy any proof command and run it again.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> <code>itemized pr</code> does not run the proofs again, so use it after the gate allows the stop. The ledger stays in <code>.itemized/</code> on your machine, so the reviewer gets the text, not the gate.</p>
           </dd>
         </div>
         <div>
           <dt>Codex or Cursor, with a pre-push check</dt>
           <dd>
-            <p class="mech"><code>itemized verify --ci</code></p>
-            <p>In Codex, the itemized hooks run from <code>.codex/hooks.json</code> after you trust them. In Cursor and other agents, itemized runs in soft mode: the agent follows the rules, and nothing blocks it. In both cases, a git <span class="nw">pre-push</span> hook can run <code>verify <span class="nw">--ci</span></code>. It runs every proof command again, and git stops the push while an item is not done. The <a href="docs/#install">docs</a> show the hook.</p>
-            <p class="limit">Limit: the Codex hooks follow the Codex documentation, but this repository did not test them in a live Codex session. This repository also has no record of a live Cursor test. If the agent never started a ledger, the pre-push check finds none and lets the push through. A CI job sees no ledger either, because git ignores <code>.itemized/</code>.</p>
+            <p class="mech"><span class="cmd-label">Command:</span> <code>itemized verify --ci</code></p>
+            <p>Codex runs the itemized hooks from <code>.codex/hooks.json</code> after you trust them. Other agents, such as Cursor, use soft mode: the agent follows the rules, and nothing blocks it. For both, the <a href="docs/#install">docs</a> show a git <span class="nw">pre-push</span> hook that runs every proof again and stops the push while an item is not done.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> this repository has no record of a live test in Codex or Cursor. With no ledger, the <span class="nw">pre-push</span> check lets the push through, and CI never has one, because git ignores <code>.itemized/</code>.</p>
           </dd>
         </div>
         <div>
           <dt>Follow-up prompts</dt>
           <dd>
-            <p class="mech"><code>Prompt text with no item</code></p>
-            <p>You send a second message, for example “Also add a <span class="nw">--verbose</span> flag.” A hook saves it, and the receipt checks it together with the first prompt. If the agent adds an item for it, that item needs a proof like the others. If the agent does not, the receipt lists the sentence under “Prompt text with no item”. If the new message starts a new task, the agent must prove or drop each open item before it can start a new ledger.</p>
-            <p class="limit">Limit: the same text match applies. The receipt also lists text that asks for nothing. The receipt above shows one: a Claude Code background-task notice that the hook saved like a prompt.</p>
+            <p class="mech"><span class="cmd-label">On the receipt:</span> <code>Prompt text with no item</code></p>
+            <p>You send a second message, for example “Also add a <span class="nw">--verbose</span> flag.” A hook saves it. The agent adds an item with a proof, or the receipt lists the sentence under “Prompt text with no item”.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> the same text match applies, so the receipt also lists text that asks for nothing. The <a href="#example">example receipt</a> shows one: a Claude Code background-task notice.</p>
           </dd>
         </div>
         <div>
           <dt>A question only you can answer</dt>
           <dd>
-            <p class="mech"><code>itemized drop</code></p>
-            <p>The agent reaches a choice that only you can make, for example which file is the source of a generated README. It drops the item, with the question as the reason. A dropped item does not block the stop, so the agent can end its turn and ask you. The receipt shows the item as <code>DROPPED</code>, with the question. When the gate blocks a stop, its message tells the agent about this option.</p>
-            <p class="limit">Limit: the gate cannot tell a real question from an excuse. A drop always needs a reason, and the receipt shows it, so you judge it.</p>
+            <p class="mech"><span class="cmd-label">Command:</span> <code>itemized drop</code></p>
+            <p>The agent reaches a choice that only you can make, for example which file is the source of a generated README. It drops the item, with the question as the reason. A dropped item does not block the stop, so the agent can end its turn and ask you.</p>
+            <p class="limit"><span class="cmd-label">Limit:</span> every drop needs a reason, and the receipt shows it. The gate cannot tell a real question from an excuse, so you judge it.</p>
           </dd>
         </div>
       </dl>
