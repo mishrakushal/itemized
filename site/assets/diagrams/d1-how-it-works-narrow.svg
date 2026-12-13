@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 320 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d1-how-it-works-narrow-title d1-how-it-works-narrow-desc" id="d1-how-it-works-narrow-root">
+            <title id="d1-how-it-works-narrow-title">How itemized works</title>
+            <desc id="d1-how-it-works-narrow-desc">Flowchart: a prompt becomes a ledger of items, the agent works and records proofs, the gate runs every proof again and either sends the agent back to work or allows the stop with a receipt that is also the pull request text.</desc>
+            <defs>
+      <style>#d1-how-it-works-narrow-root { --color-paper: #f4ede0; --color-ink: #26211c; --color-muted: #5e5449; --color-accent: #a63a24;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-serif: 'Newsreader', serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace; }
+      #d1-how-it-works-narrow-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d1-how-it-works-narrow-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d1-how-it-works-narrow-root .diagram-container { overflow-x: visible; }
+}</style>
+              <marker id="d1-how-it-works-narrow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5e5449"/></marker>
+              <marker id="d1-how-it-works-narrow-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a63a24"/></marker>
+            </defs>
+            <rect width="100%" height="100%" fill="#f4ede0"/>
+            <!-- arrows first -->
+            <line x1="104" y1="88" x2="104" y2="128" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d1-how-it-works-narrow-arrow)"/>
+            <line x1="104" y1="200" x2="104" y2="240" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d1-how-it-works-narrow-arrow)"/>
+            <line x1="104" y1="312" x2="104" y2="352" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d1-how-it-works-narrow-arrow)"/>
+            <line x1="104" y1="424" x2="104" y2="464" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d1-how-it-works-narrow-arrow)"/>
+            <line x1="104" y1="536" x2="104" y2="576" stroke="#a63a24" stroke-width="1.4" marker-end="url(#d1-how-it-works-narrow-arrow-accent)"/>
+            <path d="M 204 500 H 224 Q 232 500 232 492 V 284 Q 232 276 224 276 H 208" fill="none" stroke="#a63a24" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d1-how-it-works-narrow-arrow-accent)"/>
+            <rect x="112" y="100" width="96" height="16" rx="2" fill="#f4ede0"/>
+            <text x="116" y="112" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">WRITE ITEMS</text>
+            <rect x="112" y="212" width="104" height="16" rx="2" fill="#f4ede0"/>
+            <text x="116" y="224" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">DO EACH ITEM</text>
+            <rect x="112" y="324" width="112" height="16" rx="2" fill="#f4ede0"/>
+            <text x="116" y="336" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">RECORD PROOFS</text>
+            <rect x="112" y="436" width="96" height="16" rx="2" fill="#f4ede0"/>
+            <text x="116" y="448" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">TRY TO STOP</text>
+            <rect x="112" y="548" width="80" height="16" rx="2" fill="#f4ede0"/>
+            <text x="116" y="560" fill="#a63a24" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">ALL CLEAR</text>
+            <rect x="240" y="340" width="72" height="16" rx="2" fill="#f4ede0"/>
+            <text x="244" y="352" fill="#a63a24" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">BLOCKED:</text>
+            <rect x="240" y="364" width="64" height="16" rx="2" fill="#f4ede0"/>
+            <text x="244" y="376" fill="#a63a24" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">BACK TO</text>
+            <rect x="240" y="380" width="40" height="16" rx="2" fill="#f4ede0"/>
+            <text x="244" y="392" fill="#a63a24" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">WORK</text>
+            <rect x="240" y="404" width="78" height="16" rx="2" fill="#f4ede0"/>
+            <text x="244" y="416" fill="#a63a24" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">NAMES THE</text>
+            <rect x="240" y="420" width="40" height="16" rx="2" fill="#f4ede0"/>
+            <text x="244" y="432" fill="#a63a24" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.06em">ITEM</text>
+            <rect x="4" y="16" width="200" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="4" y="16" width="200" height="72" rx="6" fill="#5e5449" stroke="#5e5449" stroke-width="1" fill-opacity="0.10"/>
+            <text x="104" y="48" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Your prompt</text>
+            <text x="104" y="67" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">your exact words</text>
+            <rect x="4" y="128" width="200" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="4" y="128" width="200" height="72" rx="6" fill="#26211c" stroke="#5e5449" stroke-width="1" fill-opacity="0.05"/>
+            <text x="104" y="153" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Ledger</text>
+            <text x="104" y="172" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">one item per requirement,</text>
+            <text x="104" y="188" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">with a quote</text>
+            <rect x="4" y="240" width="200" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="4" y="240" width="200" height="72" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+            <text x="104" y="265" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Work</text>
+            <text x="104" y="284" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">agent edits code</text>
+            <text x="104" y="300" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">and runs commands</text>
+            <rect x="4" y="352" width="200" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="4" y="352" width="200" height="72" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+            <text x="104" y="377" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Proofs</text>
+            <text x="104" y="396" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">per item: a command</text>
+            <text x="104" y="412" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">and the changed files</text>
+            <rect x="4" y="464" width="200" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="4" y="464" width="200" height="72" rx="6" fill="#a63a24" stroke="#a63a24" stroke-width="1.2" fill-opacity="0.08"/>
+            <text x="104" y="489" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Gate</text>
+            <text x="104" y="508" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">on stop:</text>
+            <text x="104" y="524" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">runs every proof again</text>
+            <rect x="4" y="576" width="200" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="4" y="576" width="200" height="72" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+            <text x="104" y="601" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Receipt and PR text</text>
+            <text x="104" y="620" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">every item verified,</text>
+            <text x="104" y="636" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">files-only or dropped</text>
+          </svg>

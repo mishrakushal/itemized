@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 364 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d2-gate-sequence-narrow-title d2-gate-sequence-narrow-desc" id="d2-gate-sequence-narrow-root">
+            <title id="d2-gate-sequence-narrow-title">Where the gate sits</title>
+            <desc id="d2-gate-sequence-narrow-desc">Sequence: the guard hook allows a source edit; the gate hook blocks the first stop because R2 is open, then allows the second stop and prints the receipt.</desc>
+            <defs>
+      <style>#d2-gate-sequence-narrow-root { --color-paper: #f4ede0; --color-ink: #26211c; --color-muted: #5e5449; --color-accent: #a63a24;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-serif: 'Newsreader', serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace; }
+      #d2-gate-sequence-narrow-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d2-gate-sequence-narrow-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d2-gate-sequence-narrow-root .diagram-container { overflow-x: visible; }
+}</style>
+              <marker id="d2-gate-sequence-narrow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5e5449"/></marker>
+              <marker id="d2-gate-sequence-narrow-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a63a24"/></marker>
+            </defs>
+            <rect width="100%" height="100%" fill="#f4ede0"/>
+            <line x1="32" y1="88" x2="32" y2="640" stroke="#26211c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+            <line x1="104" y1="88" x2="104" y2="640" stroke="#26211c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+            <line x1="216" y1="88" x2="216" y2="640" stroke="#26211c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+            <line x1="316" y1="88" x2="316" y2="640" stroke="#26211c" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22"/>
+            <line x1="32" y1="124" x2="100" y2="124" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <line x1="104" y1="172" x2="212" y2="172" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <line x1="216" y1="208" x2="108" y2="208" stroke="#5e5449" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <line x1="104" y1="248" x2="312" y2="248" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <path d="M 316 264 H 304 Q 296 264 296 272 V 288 Q 296 296 304 296 H 312" fill="none" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <line x1="316" y1="336" x2="108" y2="336" stroke="#5e5449" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <path d="M 104 388 H 116 Q 124 388 124 396 V 412 Q 124 420 116 420 H 108" fill="none" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <line x1="104" y1="460" x2="312" y2="460" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <path d="M 316 476 H 304 Q 296 476 296 484 V 500 Q 296 508 304 508 H 312" fill="none" stroke="#5e5449" stroke-width="1.2" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <line x1="316" y1="548" x2="108" y2="548" stroke="#a63a24" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d2-gate-sequence-narrow-arrow-accent)"/>
+            <line x1="104" y1="616" x2="36" y2="616" stroke="#5e5449" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#d2-gate-sequence-narrow-arrow)"/>
+            <rect x="41" y="102" width="54" height="16" rx="2" fill="#f4ede0"/>
+            <text x="68" y="114" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PROMPT</text>
+            <rect x="113" y="134" width="93" height="32" rx="2" fill="#f4ede0"/>
+            <text x="160" y="146" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EDIT</text>
+            <text x="160" y="162" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SOURCE FILE</text>
+            <rect x="137" y="186" width="46" height="16" rx="2" fill="#f4ede0"/>
+            <text x="160" y="198" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALLOW</text>
+            <rect x="113" y="226" width="93" height="16" rx="2" fill="#f4ede0"/>
+            <text x="160" y="238" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TRY TO STOP</text>
+            <rect x="238" y="264" width="54" height="32" rx="2" fill="#f4ede0"/>
+            <text x="288" y="276" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.06em">RUN</text>
+            <text x="288" y="292" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.06em">PROOFS</text>
+            <rect x="129" y="314" width="61" height="16" rx="2" fill="#f4ede0"/>
+            <text x="160" y="326" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">BLOCKED</text>
+            <rect x="114" y="342" width="92" height="32" rx="2" fill="#f4ede0"/>
+            <text x="160" y="354" fill="#26211c" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">R2 is OPEN:</text>
+            <text x="160" y="370" fill="#26211c" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">no proof yet</text>
+            <rect x="129" y="388" width="77" height="32" rx="2" fill="#f4ede0"/>
+            <text x="132" y="400" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">ADD PROOF</text>
+            <text x="132" y="416" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">R2</text>
+            <rect x="113" y="438" width="93" height="16" rx="2" fill="#f4ede0"/>
+            <text x="160" y="450" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TRY TO STOP</text>
+            <rect x="238" y="476" width="54" height="32" rx="2" fill="#f4ede0"/>
+            <text x="288" y="488" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.06em">RUN</text>
+            <text x="288" y="504" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.06em">PROOFS</text>
+            <rect x="129" y="526" width="61" height="16" rx="2" fill="#f4ede0"/>
+            <text x="160" y="538" fill="#a63a24" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALLOWED</text>
+            <rect x="110" y="554" width="101" height="16" rx="2" fill="#f4ede0"/>
+            <text x="160" y="566" fill="#a63a24" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WITH RECEIPT</text>
+            <rect x="37" y="578" width="61" height="32" rx="2" fill="#f4ede0"/>
+            <text x="68" y="590" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RECEIPT</text>
+            <text x="68" y="606" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">= PR</text>
+            <rect x="4" y="16" width="56" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="4" y="16" width="56" height="72" rx="6" fill="rgba(94,84,73,0.10)" stroke="#5e5449" stroke-width="1"/>
+            <text x="32" y="48" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">User</text>
+            <text x="32" y="67" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">you</text>
+            <rect x="68" y="16" width="72" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="68" y="16" width="72" height="72" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+            <text x="104" y="41" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Agent</text>
+            <text x="104" y="60" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">coding</text>
+            <text x="104" y="76" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">agent</text>
+            <rect x="168" y="16" width="96" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="168" y="16" width="96" height="72" rx="6" fill="#fffbf3" stroke="#26211c" stroke-width="1"/>
+            <text x="216" y="41" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Guard hook</text>
+            <text x="216" y="60" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">before</text>
+            <text x="216" y="76" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">each step</text>
+            <rect x="272" y="16" width="88" height="72" rx="6" fill="#f4ede0"/>
+            <rect x="272" y="16" width="88" height="72" rx="6" fill="#a63a24" stroke="#a63a24" stroke-width="1.2" fill-opacity="0.08"/>
+            <text x="316" y="41" fill="#26211c" font-size="16" font-weight="600" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle">Gate hook</text>
+            <text x="316" y="60" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">when agent</text>
+            <text x="316" y="76" fill="#5e5449" font-size="12" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">stops</text>
+          </svg>
