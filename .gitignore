@@ -12,9 +12,18 @@
 bench/work/
 bench/transcripts/
 
-# Impeccable local state (session ids, live mode)
-.impeccable/hook.cache.json
-.impeccable/live/
+# Private project notes: briefs, agent instructions, design notes, setup steps.
+# They stay on the owner's machine and never go in a commit.
+/CLAUDE.md
+/SETUP.md
+/PRODUCT.md
+/DESIGN.md
+/KICKOFF.md
+/docs/brief/
+/scripts/bootstrap.sh
+/design/
+/.diagram-design
+/.impeccable/
 
 # Python
 __pycache__/

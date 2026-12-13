@@ -89,7 +89,7 @@ No. The hooks and the CLI make no network calls and no model calls, and they col
 
 ## Benchmark
 
-Benchmark in progress. This README shows no numbers about itemized until the benchmark in [docs/brief/BENCHMARK.md](docs/brief/BENCHMARK.md) runs.
+Benchmark in progress. This README shows no numbers about itemized until the benchmark runs. The method will be published with the results.
 
 ## Related projects
 

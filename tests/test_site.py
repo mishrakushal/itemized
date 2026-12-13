@@ -1,5 +1,5 @@
-"""Site rules from CLAUDE.md "Design rules" and PRODUCT.md: no third-party requests, relative URLs,
-the locked BRAND.md palette, self-hosted fonts, inline diagrams, first load under 300 KB."""
+"""Site rules: no third-party requests, relative URLs, the locked palette, self-hosted fonts,
+inline diagrams, first load under 300 KB."""
 import re
 import unittest
 from html.parser import HTMLParser
@@ -41,9 +41,9 @@ def parse(page):
     return refs
 
 
-def locked_palette():
-    brand = (ROOT / "docs" / "brief" / "BRAND.md").read_text()
-    return {h.lower() for h in re.findall(r"--[a-z0-9-]+: (#[0-9A-Fa-f]{6});", brand)}
+# The locked palette: paper, paper-2, rule, ink, muted, accent, on-accent, link, verified, dropped.
+LOCKED_PALETTE = {"#f4ede0", "#eae0ce", "#d6c8b0", "#26211c", "#5e5449",
+                  "#a63a24", "#fffbf3", "#2d5683", "#2e6a46", "#8a500b"}
 
 
 class Site(unittest.TestCase):
@@ -64,7 +64,7 @@ class Site(unittest.TestCase):
                         self.assertFalse(url.startswith("/"))
 
     def test_colors_come_from_the_locked_palette(self):
-        palette = locked_palette()
+        palette = LOCKED_PALETTE
         self.assertEqual(len(palette), 10)
         css = CSS.read_text()
         # Masks use #000 and #0000 as alpha only, and #0000 is a transparent stop: neither is painted.
