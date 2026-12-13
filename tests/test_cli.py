@@ -42,6 +42,7 @@ class Flow(RepoCase):
         p = self.cli("add", "x", "--quote", "y")
         self.assertEqual(p.returncode, 2)
         self.assertIn("no ledger", p.stderr)
+        self.assertIn("init --title", p.stderr)
 
     def test_off_and_on(self):
         self.ok("off")
