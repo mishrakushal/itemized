@@ -173,6 +173,10 @@ figcaption { margin-top: 1rem; font-size: 0.875rem; line-height: 1.55; color: va
 .facts dt { font: 400 clamp(1.5rem, 1.25rem + 1vw, 2rem)/1.15 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
 .facts dd { max-width: 60ch; font-variant-numeric: tabular-nums; }
 .facts .src { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+/* Use cases reuse the facts list. Each one names the command or receipt field that shows it,
+   and its limit stays at body size and in ink: a limit is not small print. */
+.cases .mech { margin-bottom: 0.625rem; line-height: 1.4; }
+.cases .limit { margin-top: 0.75rem; }
 @media (min-width: 52rem) {
   .facts > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
